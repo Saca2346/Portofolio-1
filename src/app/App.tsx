@@ -316,7 +316,7 @@ export default function App() {
                 Available for Internship & Freelance
               </div>
               <h1 className="text-5xl md:text-7xl font-extrabold text-slate-900 tracking-tighter leading-[1.1]">
-                Saca Wardana
+                Saca Setya Wardana
               </h1>
               <h2 className="text-xl md:text-2xl text-blue-600 font-medium tracking-tight">
                 Electronic Systems Engineering Technology Student
@@ -731,7 +731,7 @@ export default function App() {
 
       {/* ── Footer ── */}
       <footer className="py-8 text-center text-slate-500 text-sm border-t border-slate-200/60 mt-8">
-        <p>© {new Date().getFullYear()} Saca Wardana. Built with React & Tailwind CSS.</p>
+        <p>© {new Date().getFullYear()} Saca Setya Wardana. Built with React & Tailwind CSS.</p>
       </footer>
 
     </div>
