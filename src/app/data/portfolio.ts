@@ -1,0 +1,410 @@
+// ─── Types ──────────────────────────────────────────────────────────────────
+
+export type CertificateStatus = 'Verified' | 'Pending Proof' | 'Training Exposure';
+
+export type ActivityType =
+  | 'Scholarship'
+  | 'Event'
+  | 'Program'
+  | 'Competition'
+  | 'Training'
+  | 'Certification'
+  | 'Community';
+
+export type ActivityStatus =
+  | 'Completed'
+  | 'Ongoing'
+  | 'Selected Participant'
+  | 'Awardee'
+  | 'Participant'
+  | 'Pending';
+
+export interface Certificate {
+  id: number;
+  title: string;
+  issuer: string;
+  date: string;
+  category: string;
+  status: CertificateStatus;
+  credentialId?: string;
+  description?: string;
+  imageUrl?: string;
+  pdfUrl?: string;
+  iconKey: string;
+}
+
+export interface SkillItem {
+  name: string;
+  iconKey: string;
+  description?: string;
+}
+
+export interface SkillGroup {
+  title: string;
+  iconKey: string;
+  hoverColor: string;
+  skills: SkillItem[];
+}
+
+export interface Activity {
+  id: number;
+  title: string;
+  organizer: string;
+  date: string;
+  type: ActivityType;
+  status: ActivityStatus;
+  description: string;
+  iconKey: string;
+}
+
+export interface TrainingItem {
+  title: string;
+  description: string;
+}
+
+// ─── Certificates ───────────────────────────────────────────────────────────
+
+export const CERTIFICATES: Certificate[] = [
+  // ── Dicoding Certificates (Verified with Credential IDs) ──────────────────
+  {
+    id: 1,
+    title: 'Memulai Dasar Pemrograman untuk Menjadi Pengembang Software',
+    issuer: 'Dicoding Academy',
+    date: '01 September 2023',
+    category: 'Programming',
+    status: 'Verified',
+    credentialId: '98XWVW82JPM3',
+    description: 'Foundational programming concepts for aspiring software developers, covering logic, algorithms, and basic application development according to KBJI occupation standards.',
+    pdfUrl: '/certificates/sertifikat_course_237_1661765_010923094335.pdf',
+    iconKey: 'code',
+  },
+  {
+    id: 2,
+    title: 'Pengenalan ke Logika Pemrograman (Programming Logic 101)',
+    issuer: 'Dicoding Academy',
+    date: '14 September 2023',
+    category: 'Programming',
+    status: 'Verified',
+    credentialId: '81P2OKMJJZOY',
+    description: 'Introduction to programming logic and computational thinking for beginners, covering problem-solving techniques used in software development.',
+    pdfUrl: '/certificates/sertifikat_course_302_1661765_210526152514.pdf',
+    iconKey: 'terminal',
+  },
+  {
+    id: 3,
+    title: 'Belajar Dasar Visualisasi Data',
+    issuer: 'Dicoding Academy',
+    date: '19 September 2023',
+    category: 'Programming',
+    status: 'Verified',
+    credentialId: '53XE1M9GRZRN',
+    description: 'Data visualization fundamentals using Google Sheets with industry best practices for creating effective charts and visual storytelling.',
+    pdfUrl: '/certificates/sertifikat_course_177_1661765_210526152637.pdf',
+    iconKey: 'chart',
+  },
+  {
+    id: 4,
+    title: 'Belajar Dasar Pemrograman Web',
+    issuer: 'Dicoding Academy',
+    date: '23 Juni 2025',
+    category: 'Web Development',
+    status: 'Verified',
+    credentialId: 'N9ZON0QRDXG5',
+    description: 'Comprehensive web programming basics covering HTML and CSS as the foundation for website development.',
+    pdfUrl: '/certificates/sertifikat_course_123_1661765_210526152759.pdf',
+    iconKey: 'code',
+  },
+  {
+    id: 5,
+    title: 'Belajar Dasar Pemrograman JavaScript',
+    issuer: 'Dicoding Academy',
+    date: '07 Agustus 2025',
+    category: 'Programming',
+    status: 'Verified',
+    credentialId: 'ERZRL7N8WZYV',
+    description: 'JavaScript fundamentals for web and back-end development using Node.js, validated by AWS industry standards.',
+    pdfUrl: '/certificates/sertifikat_course_256_1661765_210526153025.pdf',
+    iconKey: 'javascript',
+  },
+  {
+    id: 6,
+    title: 'Financial Literacy 101',
+    issuer: 'Dicoding Academy (DBS Foundation Coding Camp)',
+    date: '13 Oktober 2025',
+    category: 'Finance',
+    status: 'Verified',
+    credentialId: '2VX30VM3VXYQ',
+    description: 'Financial literacy fundamentals covering personal finance management, investing basics, and long-term financial planning strategies.',
+    pdfUrl: '/certificates/sertifikat_course_852_1661765_210526153211.pdf',
+    iconKey: 'chart',
+  },
+  {
+    id: 7,
+    title: 'Belajar Membuat Front-End Web untuk Pemula',
+    issuer: 'Dicoding Academy',
+    date: '14 Oktober 2025',
+    category: 'Web Development',
+    status: 'Verified',
+    credentialId: '6RPN7O05RX2M',
+    description: 'Interactive front-end web development with web storage, custom events, and modern web APIs for building functional web applications.',
+    pdfUrl: '/certificates/sertifikat_course_315_1661765_210526154128.pdf',
+    iconKey: 'monitor',
+  },
+  {
+    id: 8,
+    title: 'Memulai Pemrograman dengan Python',
+    issuer: 'Dicoding Academy',
+    date: '27 Januari 2026',
+    category: 'Programming',
+    status: 'Verified',
+    credentialId: '98XW08YJ4XM3',
+    description: 'Python programming fundamentals including data types, control flow, OOP, arrays, matrices, and unit testing using VS Code, Jupyter Notebook, and Google Colaboratory.',
+    pdfUrl: '/certificates/sertifikat_course_86_1661765_210526152323.pdf',
+    iconKey: 'python',
+  },
+  {
+    id: 9,
+    title: 'Belajar Machine Learning untuk Pemula',
+    issuer: 'Dicoding Academy',
+    date: '03 Februari 2026',
+    category: 'AI',
+    status: 'Verified',
+    credentialId: 'MEPJOM334Z3V',
+    description: 'Machine learning for beginners covering classification, regression, and clustering on tabular data following industry competency standards.',
+    pdfUrl: '/certificates/sertifikat_course_184_1661765_210526152222.pdf',
+    iconKey: 'brain',
+  },
+  {
+    id: 10,
+    title: 'AI Praktis untuk Produktivitas',
+    issuer: 'Dicoding Academy',
+    date: '22 April 2026',
+    category: 'AI',
+    status: 'Verified',
+    credentialId: '81P2OKMMJZOY',
+    description: 'Practical AI for productivity covering AI tools, prompt engineering, ethical AI usage, and strategies for adapting to the AI era. 20 hours of learning.',
+    pdfUrl: '/certificates/sertifikat_course_862_1661765_210526152006.pdf',
+    iconKey: 'brain',
+  },
+  {
+    id: 11,
+    title: 'Belajar Penggunaan Generative AI',
+    issuer: 'Dicoding Academy',
+    date: '26 April 2026',
+    category: 'AI',
+    status: 'Verified',
+    credentialId: '2VX30VMMVXYQ',
+    description: 'Generative AI usage covering LLMs, prompt engineering patterns, Gemini on Google Workspace, AI ethics, and strategic AI capability maximization. 30 hours of learning.',
+    pdfUrl: '/certificates/sertifikat_course_867_1661765_210526151837.pdf',
+    iconKey: 'brain',
+  },
+
+  // ── Government Training Certificate ───────────────────────────────────────
+  {
+    id: 12,
+    title: 'Intermediate Cybersecurity — Fresh Graduate Academy',
+    issuer: 'Digital Talent Scholarship 2025 (BLSDM Komdigi)',
+    date: '30 Agustus – 11 Oktober 2025',
+    category: 'Cybersecurity',
+    status: 'Verified',
+    credentialId: '19511087840-1029/FGA/BLSDM.Komdigi/2025',
+    description: 'Intermediate cybersecurity training (108 hours) under the Fresh Graduate Academy program organized by Pusat Pengembangan Talenta Digital, BLSDM Komdigi.',
+    pdfUrl: '/certificates/Sertifikat Pelatihan.pdf',
+    iconKey: 'shield',
+  },
+
+  // ── University English Competency Test ────────────────────────────────────
+  {
+    id: 13,
+    title: 'Uji Kompetensi Bahasa Inggris (UKBIng)',
+    issuer: 'Universitas Negeri Malang — Fakultas Vokasi',
+    date: '31 Agustus 2024',
+    category: 'Language',
+    status: 'Verified',
+    credentialId: '240935705793',
+    description: 'English Competency Test with Pre-Advanced level result (score 494). Covers listening, reading, writing, and speaking components.',
+    pdfUrl: '/certificates/UKBing2409357057931_copy.pdf',
+    iconKey: 'languages',
+  },
+
+  // ── LKP SEIZA Certificate ────────────────────────────────────────────────
+  {
+    id: 14,
+    title: 'LKP SEIZA English Language Program',
+    issuer: 'LKP SEIZA',
+    date: '2019–2021',
+    category: 'Language',
+    status: 'Verified',
+    description: 'English language learning certificate from LKP SEIZA covering reading, writing, and spoken English communication skills.',
+    pdfUrl: '/certificates/SACA SETYA WARDANA.pdf',
+    iconKey: 'languages',
+  },
+];
+
+// ─── Certificate Filters ────────────────────────────────────────────────────
+
+export const CERT_FILTERS = [
+  'All',
+  'Programming',
+  'Web Development',
+  'AI',
+  'Cybersecurity',
+  'Language',
+  'Finance',
+] as const;
+
+// ─── Skill Groups ───────────────────────────────────────────────────────────
+
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    title: 'Programming Languages',
+    iconKey: 'terminal',
+    hoverColor: 'blue',
+    skills: [
+      {
+        name: 'Python',
+        iconKey: 'python',
+        description: 'Data processing, automation, scripting, basic AI/ML exploration.',
+      },
+      {
+        name: 'MATLAB',
+        iconKey: 'matlab',
+        description: 'Numerical computing, simulation, engineering analysis.',
+      },
+      { name: 'JavaScript', iconKey: 'javascript' },
+      { name: 'C/C++', iconKey: 'cplusplus' },
+    ],
+  },
+  {
+    title: 'Engineering & Simulation Tools',
+    iconKey: 'settings',
+    hoverColor: 'amber',
+    skills: [
+      { name: 'Arduino IDE', iconKey: 'arduino' },
+      { name: 'MATLAB', iconKey: 'matlab' },
+      { name: 'VS Code', iconKey: 'vscode' },
+      { name: 'GitHub', iconKey: 'github' },
+    ],
+  },
+  {
+    title: 'Embedded Hardware',
+    iconKey: 'cpu',
+    hoverColor: 'emerald',
+    skills: [
+      { name: 'Arduino', iconKey: 'arduino' },
+      { name: 'ESP32', iconKey: 'cpu' },
+      { name: 'STM32', iconKey: 'stm32' },
+      { name: 'Raspberry Pi', iconKey: 'raspberrypi' },
+      { name: 'Orange Pi 5 Pro', iconKey: 'cpu' },
+      { name: 'Sensors', iconKey: 'sensor' },
+      { name: 'Soldering', iconKey: 'wrench' },
+    ],
+  },
+  {
+    title: 'Web Development',
+    iconKey: 'code',
+    hoverColor: 'sky',
+    skills: [
+      { name: 'React', iconKey: 'react' },
+      { name: 'Tailwind CSS', iconKey: 'tailwind' },
+      { name: 'HTML/CSS', iconKey: 'code' },
+      { name: 'JavaScript', iconKey: 'javascript' },
+      { name: 'Figma', iconKey: 'figma' },
+    ],
+  },
+  {
+    title: 'Design & Fabrication',
+    iconKey: 'penTool',
+    hoverColor: 'violet',
+    skills: [
+      { name: 'SolidWorks', iconKey: 'solidworks' },
+      { name: 'Fusion 360', iconKey: 'cad' },
+      { name: '3D Printing', iconKey: '3dprint' },
+      { name: 'PCB Basics', iconKey: 'pcb' },
+    ],
+  },
+];
+
+// ─── Training Timeline ──────────────────────────────────────────────────────
+
+export const TRAINING_TIMELINE: TrainingItem[] = [
+  {
+    title: 'Dicoding Learning Paths',
+    description: 'Comprehensive technical programming coursework covering JavaScript, Web, AI, and data visualization.',
+  },
+  {
+    title: 'AI Mini Camp',
+    description: 'Artificial Intelligence practical training exposure.',
+  },
+  {
+    title: 'Cybersecurity Intermediate',
+    description: 'Network defense and security protocols learning path.',
+  },
+  {
+    title: 'Microsoft Elevate',
+    description: 'Professional development and cloud technology program.',
+  },
+  {
+    title: 'DBS Foundation Coding Camp',
+    description: 'Intensive software development training exposure.',
+  },
+  {
+    title: 'Pijar / ASAH / DBN',
+    description: 'Participated in continuous digital capability programs.',
+  },
+];
+
+// ─── Activities (Scholarships, Events, Programs) ────────────────────────────
+
+export const ACTIVITIES: Activity[] = [
+  {
+    id: 1,
+    title: 'Robotics Vocational Program',
+    organizer: 'Universitas Negeri Malang',
+    date: '2024–ongoing',
+    type: 'Program',
+    status: 'Ongoing',
+    description: 'Robotics and embedded systems learning program focused on practical engineering skills.',
+    iconKey: 'bookOpen',
+  },
+  {
+    id: 2,
+    title: 'DBS Foundation Coding Camp',
+    organizer: 'DBS Foundation / Dicoding',
+    date: 'TBD',
+    type: 'Training',
+    status: 'Participant',
+    description: 'Software development training exposure focused on front-end and programming fundamentals.',
+    iconKey: 'checkCircle',
+  },
+  {
+    id: 3,
+    title: 'Dicoding Learning Paths',
+    organizer: 'Dicoding Academy',
+    date: 'TBD',
+    type: 'Training',
+    status: 'Completed',
+    description: 'Learning paths covering programming, web development, AI, and data visualization.',
+    iconKey: 'checkCircle',
+  },
+  {
+    id: 4,
+    title: 'English Language Program',
+    organizer: 'LKP SEIZA',
+    date: '2019–2021',
+    type: 'Program',
+    status: 'Completed',
+    description: 'English language learning program supporting technical reading and communication.',
+    iconKey: 'languages',
+  },
+  {
+    id: 5,
+    title: 'Uji Kompetensi Bahasa Inggris (UKBIng)',
+    organizer: 'Universitas Negeri Malang — Fakultas Vokasi',
+    date: '31 Agustus 2024',
+    type: 'Certification',
+    status: 'Completed',
+    description: 'English Competency Test with Pre-Advanced level result (score 494). Covers listening, reading, writing, and speaking.',
+    iconKey: 'badgeCheck',
+  },
+];
