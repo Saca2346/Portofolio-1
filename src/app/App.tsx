@@ -7,7 +7,7 @@ import {
 
 // Data & Components
 import {
-  CERTIFICATES, CERT_FILTERS, SKILL_GROUPS, TRAINING_TIMELINE, ACTIVITIES,
+  CERTIFICATES, CERT_FILTERS, SKILL_GROUPS, TRAINING_TIMELINE, ACTIVITIES, PROJECTS, FOCUS,
 } from './data/portfolio';
 import type { Certificate } from './data/portfolio';
 import { getIcon, getCategoryStyle, getStatusStyle, getHoverColor } from './components/iconMap';
@@ -41,7 +41,7 @@ const SectionHeading = ({ title, subtitle }: { title: string, subtitle?: string 
 const HERO_STATS = [
   { label: 'Embedded Systems', value: 'ESP32 · STM32 · Arduino', iconKey: 'cpu' },
   { label: 'Web Development', value: 'React · Tailwind · JS', iconKey: 'code' },
-  { label: 'English Program', value: 'LKP SEIZA 2019–2021', iconKey: 'languages' },
+  { label: 'Achievement', value: 'AIoTIE 2026 Silver · LKTIEN Finalist', iconKey: 'badgeCheck' },
   { label: 'Certifications', value: `${CERTIFICATES.length}+ Credentials`, iconKey: 'badgeCheck' },
 ];
 
@@ -49,6 +49,7 @@ const HERO_STATS = [
 
 const NAV_LINKS = [
   { label: 'Expertise', href: '#expertise' },
+  { label: 'Focus', href: '#focus' },
   { label: 'Projects', href: '#projects' },
   { label: 'Skills', href: '#skills' },
   { label: 'Training', href: '#training' },
@@ -313,18 +314,18 @@ export default function App() {
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-50 text-amber-600 rounded-full text-sm font-medium border border-amber-200/50 mb-2">
                 <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-                Available for Internship & Freelance
+                Open for internship · Feb–May 2027
               </div>
               <h1 className="text-5xl md:text-7xl font-extrabold text-slate-900 tracking-tighter leading-[1.1]">
                 Saca Setya Wardana
               </h1>
               <h2 className="text-xl md:text-2xl text-blue-600 font-medium tracking-tight">
-                Electronic Systems Engineering Technology Student
+                D4 Electronic Systems Engineering Technology Student
               </h2>
             </div>
 
             <p className="text-lg md:text-xl text-slate-500 max-w-lg leading-relaxed">
-              Building practical solutions across embedded systems, web development, electronics repair, and intelligent hardware.
+              Building embedded systems, electrical monitoring and computer-vision inspection: from the sensor in the field to a dashboard you can read.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
@@ -450,10 +451,10 @@ export default function App() {
             </div>
             <div>
               <h3 className="text-xl font-bold text-slate-900 mb-1">State University of Malang</h3>
-              <p className="text-blue-600 font-medium mb-2">B.S. Electronic Systems Engineering Tech.</p>
+              <p className="text-blue-600 font-medium mb-2">D4 Electronic Systems Engineering Technology</p>
               <div className="flex items-center gap-3">
-                <Badge className="bg-emerald-50 text-emerald-700 border-emerald-200">GPA 3.95</Badge>
-                <span className="text-slate-500 text-sm">Undergraduate Student</span>
+                <Badge className="bg-emerald-50 text-emerald-700 border-emerald-200">GPA 3.82</Badge>
+                <span className="text-slate-500 text-sm">Applied Bachelor (D4) · 91 credits</span>
               </div>
             </div>
           </BentoCard>
@@ -474,66 +475,60 @@ export default function App() {
         </div>
       </section>
 
+      {/* ── 2b. E&I Maintenance Focus ── */}
+      <section id="focus" className="py-8 md:py-12 px-6 max-w-[1440px] mx-auto scroll-mt-20">
+        <SectionHeading title={FOCUS.title} subtitle={FOCUS.intro} />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <BentoCard>
+            <h3 className="text-lg font-bold text-slate-900 mb-4">Already done</h3>
+            <ul className="space-y-3 text-slate-600">
+              {FOCUS.have.map((x) => (
+                <li key={x} className="flex gap-3"><CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />{x}</li>
+              ))}
+            </ul>
+          </BentoCard>
+          <BentoCard className="bg-blue-50/50 border-blue-200">
+            <h3 className="text-lg font-bold text-slate-900 mb-4">Currently learning</h3>
+            <ul className="space-y-3 text-slate-600">
+              {FOCUS.learning.map((x) => (
+                <li key={x} className="flex gap-3"><ArrowRight className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />{x}</li>
+              ))}
+            </ul>
+          </BentoCard>
+        </div>
+      </section>
+
       {/* ── 3. Featured Projects ── */}
       <section id="projects" className="py-16 md:py-24 px-6 max-w-[1440px] mx-auto scroll-mt-20">
         <SectionHeading
           title="Featured Projects"
-          subtitle="Real-world applications of hardware engineering, software development, and repair documentation."
+          subtitle="Each project carries its real status: prototype, proposal, or ongoing research."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Project 1 */}
-          <div className="group rounded-[2rem] bg-white border border-slate-200/60 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-slate-200/50 hover:-translate-y-2 transition-all duration-300">
-            <div className="h-48 bg-slate-100 relative overflow-hidden flex items-center justify-center border-b border-slate-100">
-              <Cpu className="w-16 h-16 text-slate-300 group-hover:scale-110 transition-transform duration-700" />
-            </div>
-            <div className="p-8">
-              <div className="mb-4 flex flex-wrap gap-2">
-                <Badge className="bg-amber-50 text-amber-700 border-amber-200">Hardware</Badge>
-                <Badge className="bg-slate-50 text-slate-600 border-slate-200">C++</Badge>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {PROJECTS.map((project) => {
+            const ProjectIcon = getIcon(project.iconKey);
+            return (
+              <div key={project.title} className="group flex flex-col rounded-[2rem] bg-white border border-slate-200/60 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-slate-200/50 hover:-translate-y-2 transition-all duration-300">
+                <div className="h-36 bg-slate-100 relative overflow-hidden flex items-center justify-center border-b border-slate-100">
+                  <ProjectIcon className="w-14 h-14 text-slate-300 group-hover:scale-110 transition-transform duration-700" />
+                </div>
+                <div className="p-8 flex flex-col flex-1">
+                  <div className="mb-4 flex flex-wrap gap-2">
+                    <Badge className="bg-amber-50 text-amber-700 border-amber-200">{project.tag}</Badge>
+                    <Badge className="bg-blue-50 text-blue-700 border-blue-200">{project.status}</Badge>
+                  </div>
+                  <h3 className="text-2xl font-bold text-slate-900 mb-3">{project.title}</h3>
+                  <p className="text-slate-500 mb-6 flex-1">{project.description}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.stack.map((s) => (
+                      <Badge key={s} className="bg-slate-50 text-slate-600 border-slate-200">{s}</Badge>
+                    ))}
+                  </div>
+                </div>
               </div>
-              <h3 className="text-2xl font-bold text-slate-900 mb-3">Embedded Prototype</h3>
-              <p className="text-slate-500 mb-8 line-clamp-2">Microcontroller-based sensing and automation system designed for real-time environmental monitoring.</p>
-              <button className="flex items-center gap-2 text-blue-600 font-medium group/btn">
-                View Case Study <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-              </button>
-            </div>
-          </div>
-
-          {/* Project 2 */}
-          <div className="group rounded-[2rem] bg-white border border-slate-200/60 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-slate-200/50 hover:-translate-y-2 transition-all duration-300">
-            <div className="h-48 bg-slate-100 relative overflow-hidden flex items-center justify-center border-b border-slate-100">
-              <Monitor className="w-16 h-16 text-slate-300 group-hover:scale-110 transition-transform duration-700" />
-            </div>
-            <div className="p-8">
-              <div className="mb-4 flex flex-wrap gap-2">
-                <Badge className="bg-blue-50 text-blue-700 border-blue-200">Web Dev</Badge>
-                <Badge className="bg-slate-50 text-slate-600 border-slate-200">React</Badge>
-              </div>
-              <h3 className="text-2xl font-bold text-slate-900 mb-3">Freelance Client Web</h3>
-              <p className="text-slate-500 mb-8 line-clamp-2">Responsive, performant website engineered to meet specific business and client conversion needs.</p>
-              <button className="flex items-center gap-2 text-blue-600 font-medium group/btn">
-                View Case Study <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-              </button>
-            </div>
-          </div>
-
-          {/* Project 3 */}
-          <div className="group rounded-[2rem] bg-white border border-slate-200/60 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-slate-200/50 hover:-translate-y-2 transition-all duration-300">
-            <div className="h-48 bg-slate-100 relative overflow-hidden flex items-center justify-center border-b border-slate-100">
-              <Wrench className="w-16 h-16 text-slate-300 group-hover:scale-110 transition-transform duration-700" />
-            </div>
-            <div className="p-8">
-              <div className="mb-4 flex flex-wrap gap-2">
-                <Badge className="bg-emerald-50 text-emerald-700 border-emerald-200">Documentation</Badge>
-              </div>
-              <h3 className="text-2xl font-bold text-slate-900 mb-3">Repair Diagnostics</h3>
-              <p className="text-slate-500 mb-8 line-clamp-2">Comprehensive electronics repair, diagnosis, and hardware assembly workflow documentation.</p>
-              <button className="flex items-center gap-2 text-blue-600 font-medium group/btn">
-                View Case Study <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-              </button>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </section>
 
@@ -688,19 +683,30 @@ export default function App() {
               <a href="https://github.com/Saca2346" target="_blank" rel="noopener noreferrer" className="p-4 bg-white border border-slate-200 rounded-2xl hover:bg-slate-50 hover:-translate-y-1 transition-all text-slate-700" aria-label="GitHub profile">
                 <Github className="w-6 h-6" />
               </a>
-              <a href="#" className="p-4 bg-white border border-slate-200 rounded-2xl hover:bg-slate-50 hover:-translate-y-1 transition-all text-slate-700" aria-label="External website">
-                <ExternalLink className="w-6 h-6" />
-              </a>
             </div>
           </div>
 
           {/* Contact Form */}
           <div className="bg-white p-8 md:p-10 rounded-[2.5rem] border border-slate-200/60 shadow-xl shadow-slate-200/20">
-            <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+            <form
+              className="space-y-6"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const f = new FormData(e.currentTarget);
+                const name = String(f.get('name') || '');
+                const email = String(f.get('email') || '');
+                const message = String(f.get('message') || '');
+                const subject = encodeURIComponent(`Message from ${name || 'portfolio visitor'}`);
+                const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+                window.location.href = `mailto:sacabwi777@gmail.com?subject=${subject}&body=${body}`;
+              }}
+            >
               <div className="space-y-2">
                 <label className="text-sm font-medium text-slate-900 px-1">Name</label>
                 <input
                   type="text"
+                  name="name"
+                  required
                   placeholder="John Doe"
                   className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                 />
@@ -709,6 +715,8 @@ export default function App() {
                 <label className="text-sm font-medium text-slate-900 px-1">Email</label>
                 <input
                   type="email"
+                  name="email"
+                  required
                   placeholder="john@example.com"
                   className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
                 />
@@ -717,13 +725,16 @@ export default function App() {
                 <label className="text-sm font-medium text-slate-900 px-1">Message</label>
                 <textarea
                   rows={4}
+                  name="message"
+                  required
                   placeholder="How can we work together?"
                   className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all resize-none"
                 ></textarea>
               </div>
               <button className="w-full py-4 bg-slate-900 text-white rounded-2xl font-medium hover:bg-slate-800 transition-colors active:scale-[0.98]">
-                Send Message
+                Send via Email
               </button>
+              <p className="text-xs text-slate-400 text-center">Opens your email app with the message pre-filled.</p>
             </form>
           </div>
         </div>

@@ -57,6 +57,15 @@ export interface Activity {
   iconKey: string;
 }
 
+export interface Project {
+  title: string;
+  tag: string;
+  status: string;
+  description: string;
+  stack: string[];
+  iconKey: string;
+}
+
 export interface TrainingItem {
   title: string;
   description: string;
@@ -253,6 +262,80 @@ export const CERT_FILTERS = [
   'Finance',
 ] as const;
 
+// ─── Featured Projects ──────────────────────────────────────────────────────
+// Status ditulis apa adanya (prototype / proposal / riset berjalan). Ubah bila statusnya naik.
+
+export const PROJECTS: Project[] = [
+  {
+    title: 'Smart Monitoring Electrical',
+    tag: 'Electrical Monitoring',
+    status: 'Design & dashboard',
+    description: 'Load monitor that warns of overload and cuts the load before the MCB trips, with a responsive dashboard.',
+    stack: ['ESP32', 'Current sensor', 'Relay', 'Web dashboard'],
+    iconKey: 'cpu',
+  },
+  {
+    title: 'Power Monitor INA219',
+    tag: 'Instrumentation',
+    status: 'Prototype',
+    description: 'Real-time voltage, current and power measurement with an INA219, shown on an I2C LCD and a Firebase dashboard.',
+    stack: ['ESP32', 'INA219', 'I2C LCD', 'Firebase'],
+    iconKey: 'sensor',
+  },
+  {
+    title: 'ARC-RAILBOT',
+    tag: 'Panel Inspection',
+    status: 'PKM-KC proposal',
+    description: 'Magnetic-rail robot that inspects electrical panels to detect hot spots and micro-arcs as fire prevention.',
+    stack: ['Thermal camera', 'Arc sensing', 'Magnetic-rail robot'],
+    iconKey: 'shield',
+  },
+  {
+    title: 'Smart ROV',
+    tag: 'Water Robotics',
+    status: 'Silver medal, AIoTIE 2026',
+    description: 'Autonomous water-monitoring robot. The paper was submitted as an extended abstract.',
+    stack: ['Robotics', 'IoT', 'Water-quality sensing'],
+    iconKey: 'cpu',
+  },
+  {
+    title: 'Automated Optical Inspection',
+    tag: 'Computer Vision',
+    status: 'Dataset collection',
+    description: 'Cosmetic defect inspection on painted metal. I capture and annotate the dataset with a camera on a Stäubli TX40 robot arm; mid-term accuracy target is 90%.',
+    stack: ['Stäubli TX40', 'Industrial camera', 'Dataset annotation'],
+    iconKey: 'monitor',
+  },
+  {
+    title: 'Hospital Medicine-Picking Robot (NYCU)',
+    tag: 'Computer Vision',
+    status: 'TEEP research, ongoing',
+    description: 'Vision division of an NSTC × Mackay Hospital robot project during my TEEP at NYCU. Technical details are withheld until my supervisor approves publication.',
+    stack: ['Computer vision', 'Edge AI', 'ROS 2'],
+    iconKey: 'brain',
+  },
+];
+
+// ─── Maintenance focus (E&I) ────────────────────────────────────────────────
+
+export const FOCUS = {
+  title: 'Focus: Electrical & Instrument Maintenance',
+  intro: 'I am aiming at E&I maintenance roles in industry. The base is in the projects above; the rest I am deepening on a structured study plan.',
+  have: [
+    'Voltage / current / power measurement (INA219) and overload-protection logic',
+    'Sensor acquisition on ESP32 / STM32 with monitoring dashboards',
+    'Vision-based inspection: defect and anomaly detection',
+    'Technical documentation and lab reports',
+  ],
+  learning: [
+    '4–20 mA signals, PLC scaling and low-flow alarms',
+    'Electromagnetic flowmeters and transmitter configuration',
+    'Motors, VFDs and conveyor interlocks',
+    'Electrical safety: LOTO, double block and bleed, SMKP Minerba',
+    'Maintenance indicators: MTBF, MTTR, availability',
+  ],
+};
+
 // ─── Skill Groups ───────────────────────────────────────────────────────────
 
 export const SKILL_GROUPS: SkillGroup[] = [
@@ -371,7 +454,7 @@ export const ACTIVITIES: Activity[] = [
     id: 2,
     title: 'DBS Foundation Coding Camp',
     organizer: 'DBS Foundation / Dicoding',
-    date: 'TBD',
+    date: '2025',
     type: 'Training',
     status: 'Participant',
     description: 'Software development training exposure focused on front-end and programming fundamentals.',
@@ -381,7 +464,7 @@ export const ACTIVITIES: Activity[] = [
     id: 3,
     title: 'Dicoding Learning Paths',
     organizer: 'Dicoding Academy',
-    date: 'TBD',
+    date: '2023–2026',
     type: 'Training',
     status: 'Completed',
     description: 'Learning paths covering programming, web development, AI, and data visualization.',
@@ -405,6 +488,36 @@ export const ACTIVITIES: Activity[] = [
     type: 'Certification',
     status: 'Completed',
     description: 'English Competency Test with Pre-Advanced level result (score 494). Covers listening, reading, writing, and speaking.',
+    iconKey: 'badgeCheck',
+  },
+  {
+    id: 6,
+    title: 'TEEP Research Internship — NYCU, Taiwan',
+    organizer: 'National Yang Ming Chiao Tung University',
+    date: '11 Sep 2026 – 24 Jan 2027',
+    type: 'Program',
+    status: 'Ongoing',
+    description: 'Vision division of a hospital medicine-picking robot project (NSTC × Mackay Hospital).',
+    iconKey: 'bookOpen',
+  },
+  {
+    id: 7,
+    title: 'AIoTIE 2026 — Silver Medal',
+    organizer: 'Smart ROV (autonomous water monitoring robot)',
+    date: 'Sep 2026',
+    type: 'Competition',
+    status: 'Awardee',
+    description: 'Silver medal for the Smart ROV entry.',
+    iconKey: 'badgeCheck',
+  },
+  {
+    id: 8,
+    title: 'LKTIEN 2026 — National Finalist',
+    organizer: 'Scientific paper competition',
+    date: 'Aug 2026',
+    type: 'Competition',
+    status: 'Completed',
+    description: 'Reached the national finalist stage.',
     iconKey: 'badgeCheck',
   },
 ];
