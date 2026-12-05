@@ -14,7 +14,7 @@ export const CredentialCard: React.FC<CredentialCardProps> = ({ cert, onClick })
 
   return (
     <div
-      className="group bg-white border border-slate-200/60 rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl hover:shadow-slate-200/50 hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col"
+      className="group bg-white border border-slate-200/60 rounded-lg overflow-hidden shadow-sm hover:shadow-md hover:shadow-slate-200/50 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer flex flex-col"
       onClick={onClick}
       role="button"
       tabIndex={0}
@@ -37,7 +37,7 @@ export const CredentialCard: React.FC<CredentialCardProps> = ({ cert, onClick })
           />
         ) : null}
         <div className={`absolute inset-0 bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200 flex flex-col items-center justify-center ${cert.imageUrl ? 'hidden' : ''}`}>
-          <div className="w-16 h-16 rounded-2xl bg-white/80 border border-slate-200/60 flex items-center justify-center mb-3 shadow-sm">
+          <div className="w-16 h-16 rounded-md bg-white/80 border border-slate-200/60 flex items-center justify-center mb-3 shadow-sm">
             <CategoryIcon className="w-8 h-8 text-slate-400" />
           </div>
           <div className="w-1/3 h-1.5 bg-slate-200 rounded-full mb-2" />

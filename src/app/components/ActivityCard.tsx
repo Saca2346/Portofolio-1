@@ -21,11 +21,11 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ activity }) => {
   const statusColor = STATUS_COLORS[activity.status] || STATUS_COLORS['Pending'];
 
   return (
-    <div className="group bg-white border border-slate-200/60 rounded-2xl p-6 shadow-sm hover:shadow-lg hover:shadow-slate-200/50 hover:-translate-y-1 transition-all duration-300 flex flex-col">
+    <div className="group bg-white border border-slate-200/60 rounded-md p-6 shadow-sm hover:shadow-lg hover:shadow-slate-200/50 hover:-translate-y-0.5 transition-all duration-300 flex flex-col">
       {/* Header */}
       <div className="flex items-start gap-4 mb-4">
-        <div className="w-11 h-11 bg-slate-100 rounded-xl flex items-center justify-center shrink-0 group-hover:bg-blue-50 group-hover:scale-105 transition-all">
-          <IconComponent className="w-5 h-5 text-slate-600 group-hover:text-blue-600 transition-colors" />
+        <div className="w-11 h-11 bg-slate-100 rounded-md flex items-center justify-center shrink-0 group-hover:bg-orange-50 group-hover:scale-105 transition-all">
+          <IconComponent className="w-5 h-5 text-slate-600 group-hover:text-orange-600 transition-colors" />
         </div>
         <div className="flex-1 min-w-0">
           <h3 className="text-base font-bold text-slate-900 leading-tight mb-1 line-clamp-2">

@@ -283,20 +283,36 @@ export const PROJECTS: Project[] = [
     iconKey: 'sensor',
   },
   {
-    title: 'ARC-RAILBOT',
-    tag: 'Panel Inspection',
-    status: 'PKM-KC proposal',
-    description: 'Magnetic-rail robot that inspects electrical panels to detect hot spots and micro-arcs as fire prevention.',
-    stack: ['Thermal camera', 'Arc sensing', 'Magnetic-rail robot'],
-    iconKey: 'shield',
-  },
-  {
     title: 'Smart ROV',
     tag: 'Water Robotics',
     status: 'Silver medal, AIoTIE 2026',
     description: 'Autonomous water-monitoring robot. The paper was submitted as an extended abstract.',
     stack: ['Robotics', 'IoT', 'Water-quality sensing'],
     iconKey: 'cpu',
+  },
+  {
+    title: 'TUBERIO AI',
+    tag: 'Health AI',
+    status: 'GELASTIK 2026 finalist',
+    description: 'Cough-sound tuberculosis screening: recording-quality gate (SNR, VAD, clipping), Wav2Vec 2.0 embeddings, risk stratification and an Android app.',
+    stack: ['Wav2Vec 2.0', 'Python', 'Android'],
+    iconKey: 'brain',
+  },
+  {
+    title: 'E-Commerce Sales Potential Prediction',
+    tag: 'Machine Learning',
+    status: 'Gold Medal Best Paper, IC-SAET 2026',
+    description: 'Co-authored paper comparing Decision Tree, Random Forest and SVM; the tuned SVM reached 95.6% mean accuracy (10-fold CV).',
+    stack: ['scikit-learn', 'GridSearchCV', 'Python'],
+    iconKey: 'chart',
+  },
+  {
+    title: 'PLC-Controlled Conveyor Packaging System',
+    tag: 'Industrial Automation',
+    status: 'Siemens TIA Portal',
+    description: 'Ladder logic for an automated conveyor packaging sequence with sensor inputs and actuator outputs.',
+    stack: ['Siemens PLC', 'TIA Portal', 'Ladder logic'],
+    iconKey: 'settings',
   },
   {
     title: 'Hospital Medicine-Picking Robot (NYCU)',
@@ -531,5 +547,38 @@ export const ACTIVITIES: Activity[] = [
     status: 'Completed',
     description: 'Reached the national finalist stage.',
     iconKey: 'badgeCheck',
+  },
+];
+
+// ─── Achievements ───────────────────────────────────────────────────────────
+
+export const ACHIEVEMENTS = [
+  { label: 'Gold Medal, Best Paper', detail: 'IC-SAET 2026, Faculty of Vocational Studies, UM', date: 'Sep 2026' },
+  { label: 'Silver Medal', detail: 'AIoTIE 2026, UiTM Pulau Pinang: Smart ROV', date: 'Sep 2026' },
+  { label: 'University-level Finalist', detail: 'GELASTIK 2026, Universitas Negeri Malang: TUBERIO AI', date: 'Aug 2026' },
+  { label: '1st Winner, Paper', detail: 'ISSIC 2025, Vocaspira Fest, FV UM', date: 'May 2025' },
+];
+
+// ─── Experience ─────────────────────────────────────────────────────────────
+
+export const EXPERIENCE = [
+  {
+    role: 'Short-Term Research Student (TEEP)',
+    org: 'NYCU, Hucenrotia Lab, Hsinchu, Taiwan',
+    date: 'Sep 2026 – Jan 2027',
+    points: [
+      'Vision work for the NSTC × Mackay Hospital medicine-picking robot under Dr. Hsien-I Lin.',
+      'Trained a Faster R-CNN model for steel surface defect detection (NEU-DET, 6 classes).',
+      'Trained models on a remote RTX A5000 server and optimized them for a 2 GB VRAM laptop.',
+    ],
+  },
+  {
+    role: 'Electronics Repair Technician',
+    org: 'Self-employed and family repair shop, Pesanggaran',
+    date: '2022 – 2024',
+    points: [
+      'Board-level diagnosis and repair of phones, laptops and other devices: fault tracing, soldering, component replacement.',
+      '15 devices serviced (10 phones, 5 laptops/PCs).',
+    ],
   },
 ];

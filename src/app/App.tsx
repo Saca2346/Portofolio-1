@@ -1,58 +1,56 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Cpu, Code2, Wrench, PenTool, Printer, Shield, GraduationCap, Mail,
-  ArrowRight, Download, ExternalLink, Github, Linkedin, MapPin, Phone,
-  Monitor, CheckCircle2, Award, BadgeCheck, X, Search, Menu,
+  Cpu, ArrowRight, Download, ExternalLink, Github, Linkedin, MapPin, Phone,
+  Mail, CheckCircle2, BadgeCheck, X, Search, Menu, Trophy, Circle,
 } from 'lucide-react';
 
 // Data & Components
 import {
-  CERTIFICATES, CERT_FILTERS, SKILL_GROUPS, TRAINING_TIMELINE, ACTIVITIES, PROJECTS, FOCUS,
+  CERTIFICATES, CERT_FILTERS, SKILL_GROUPS, TRAINING_TIMELINE, ACTIVITIES,
+  PROJECTS, FOCUS, ACHIEVEMENTS, EXPERIENCE,
 } from './data/portfolio';
 import type { Certificate } from './data/portfolio';
-import { getIcon, getCategoryStyle, getStatusStyle, getHoverColor } from './components/iconMap';
+import { getIcon, getCategoryStyle, getStatusStyle } from './components/iconMap';
 import { SkillChip } from './components/SkillChip';
 import { CredentialCard } from './components/CredentialCard';
 import { ActivityCard } from './components/ActivityCard';
 
-// ─── Reusable Components ────────────────────────────────────────────────────
+// ─── Reusable pieces ────────────────────────────────────────────────────────
 
-const Badge = ({ children, className = "" }: { children: React.ReactNode, className?: string }) => (
-  <span className={`px-3 py-1.5 rounded-full text-xs font-medium border ${className}`}>
+const Tag = ({ children, tone = 'plain' }: { children: React.ReactNode; tone?: 'plain' | 'accent' | 'ink' }) => {
+  const tones = {
+    plain: 'bg-white text-slate-600 border-slate-300',
+    accent: 'bg-orange-50 text-orange-700 border-orange-300',
+    ink: 'bg-slate-900 text-white border-slate-900',
+  };
+  return (
+    <span className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-medium border ${tones[tone]}`}>
+      {children}
+    </span>
+  );
+};
+
+const Section = ({
+  id, index, title, subtitle, children,
+}: { id: string; index: string; title: string; subtitle?: string; children: React.ReactNode }) => (
+  <section id={id} className="scroll-mt-16 px-6 py-14 md:py-20 max-w-[1200px] mx-auto">
+    <div className="flex items-baseline gap-4 border-b-2 border-slate-900 pb-3 mb-8">
+      <span className="font-mono text-sm text-orange-600 font-semibold">{index}</span>
+      <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900">{title}</h2>
+    </div>
+    {subtitle && <p className="text-slate-600 max-w-2xl -mt-4 mb-8">{subtitle}</p>}
     {children}
-  </span>
+  </section>
 );
 
-const BentoCard = ({ children, className = "" }: { children: React.ReactNode, className?: string }) => (
-  <div className={`bg-white border border-slate-200/60 rounded-[2rem] p-8 shadow-sm hover:shadow-md transition-all duration-300 group relative overflow-hidden ${className}`}>
-    {children}
-  </div>
-);
-
-const SectionHeading = ({ title, subtitle }: { title: string, subtitle?: string }) => (
-  <div className="mb-12 md:mb-16">
-    <h2 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight mb-4">{title}</h2>
-    {subtitle && <p className="text-lg text-slate-500 max-w-2xl">{subtitle}</p>}
-  </div>
-);
-
-// ─── Hero Stat Cards ────────────────────────────────────────────────────────
-
-const HERO_STATS = [
-  { label: 'Embedded Systems', value: 'ESP32 · STM32 · Arduino', iconKey: 'cpu' },
-  { label: 'Web Development', value: 'React · Tailwind · JS', iconKey: 'code' },
-  { label: 'Achievement', value: 'AIoTIE 2026 Silver · LKTIEN Finalist', iconKey: 'badgeCheck' },
-  { label: 'Certifications', value: `${CERTIFICATES.length}+ Credentials`, iconKey: 'badgeCheck' },
-];
-
-// ─── Navigation Links ────────────────────────────────────────────────────────
+// ─── Navigation ─────────────────────────────────────────────────────────────
 
 const NAV_LINKS = [
-  { label: 'Expertise', href: '#expertise' },
-  { label: 'Focus', href: '#focus' },
+  { label: 'Achievements', href: '#achievements' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Focus', href: '#focus' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
-  { label: 'Training', href: '#training' },
   { label: 'Activities', href: '#activities' },
   { label: 'Certificates', href: '#certificates' },
   { label: 'Contact', href: '#contact' },
@@ -67,137 +65,113 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const handleNavClick = (href: string) => {
     setMobileMenuOpen(false);
-    const el = document.querySelector(href);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const filteredCerts = CERTIFICATES.filter(cert =>
-    activeFilter === 'All' || cert.category === activeFilter
+  const filteredCerts = CERTIFICATES.filter(
+    (cert) => activeFilter === 'All' || cert.category === activeFilter,
   );
 
-  return (
-    <div className="min-h-screen bg-[#F8F9FA] text-slate-900 font-sans selection:bg-blue-100 selection:text-blue-900 overflow-x-hidden">
+  const SPECS = [
+    { k: 'Program', v: 'D4 Electronic Systems Engineering Technology' },
+    { k: 'Institution', v: 'Universitas Negeri Malang' },
+    { k: 'GPA', v: '3.82 / 4.00' },
+    { k: 'Target', v: 'E&I Maintenance internship, Feb–May 2027' },
+  ];
 
-      {/* ── Sticky Navigation Bar ── */}
+  return (
+    <div className="min-h-screen bg-[#F4F5F6] text-slate-900 font-sans selection:bg-orange-200 selection:text-slate-900 overflow-x-hidden">
+
+      {/* ── Navigation ── */}
       <nav
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
-          scrolled
-            ? 'bg-white/80 backdrop-blur-xl border-b border-slate-200/60 shadow-sm shadow-slate-200/30'
-            : 'bg-transparent'
+        className={`fixed top-0 inset-x-0 z-40 bg-[#F4F5F6]/95 backdrop-blur border-b transition-colors ${
+          scrolled ? 'border-slate-300' : 'border-transparent'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-6 flex items-center justify-between h-16 md:h-18">
-          {/* Logo / Brand */}
+        <div className="max-w-[1200px] mx-auto px-6 h-14 flex items-center justify-between">
           <a
             href="#"
             onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            className="flex items-center gap-2.5 group"
+            className="flex items-center gap-2"
           >
-            <div className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-300 ${
-              scrolled ? 'bg-slate-900 shadow-md' : 'bg-slate-900/10'
-            }`}>
-              <Cpu className={`w-4.5 h-4.5 transition-colors duration-300 ${
-                scrolled ? 'text-white' : 'text-slate-900'
-              }`} />
-            </div>
-            <span className={`font-bold text-lg tracking-tight transition-colors duration-300 ${
-              scrolled ? 'text-slate-900' : 'text-slate-900'
-            }`}>
-              Saca<span className="text-blue-600">.</span>
+            <span className="w-7 h-7 rounded bg-slate-900 text-white flex items-center justify-center">
+              <Cpu className="w-4 h-4" />
             </span>
+            <span className="font-mono text-sm font-semibold tracking-tight">SACA<span className="text-orange-600">/</span>WARDANA</span>
           </a>
 
-          {/* Desktop Navigation Links */}
-          <div className="hidden md:flex items-center gap-1">
-            {NAV_LINKS.map(link => (
+          <div className="hidden lg:flex items-center gap-1">
+            {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-                className={`px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-300 hover:bg-slate-100 ${
-                  scrolled ? 'text-slate-600 hover:text-slate-900' : 'text-slate-500 hover:text-slate-900'
-                }`}
+                className="px-3 py-1.5 rounded text-sm text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 transition-colors"
               >
                 {link.label}
               </a>
             ))}
             <a
-              href="#contact"
-              onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); }}
-              className="ml-2 px-5 py-2.5 bg-slate-900 text-white rounded-full text-sm font-medium hover:bg-slate-800 transition-all active:scale-95 shadow-sm"
+              href="/cv-saca-wardana.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-2 px-4 py-1.5 bg-slate-900 text-white rounded text-sm font-medium hover:bg-orange-600 transition-colors"
             >
-              Hire Me
+              CV
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2.5 rounded-xl hover:bg-slate-100 transition-colors text-slate-700"
+            className="lg:hidden p-2 rounded hover:bg-slate-200 text-slate-700"
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
 
-        {/* Mobile Menu Dropdown */}
-        <div
-          className={`md:hidden overflow-hidden transition-all duration-400 ease-in-out ${
-            mobileMenuOpen
-              ? 'max-h-[500px] opacity-100 border-b border-slate-200/60'
-              : 'max-h-0 opacity-0'
-          } bg-white/95 backdrop-blur-xl`}
-        >
-          <div className="px-6 py-4 space-y-1">
-            {NAV_LINKS.map(link => (
+        {mobileMenuOpen && (
+          <div className="lg:hidden bg-white border-b border-slate-300 px-6 py-3">
+            {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-                className="block px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-all"
+                className="block py-2.5 text-sm text-slate-700 border-b border-slate-100 last:border-0"
               >
                 {link.label}
               </a>
             ))}
-            <a
-              href="#contact"
-              onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); }}
-              className="block mt-2 text-center px-4 py-3 bg-slate-900 text-white rounded-xl text-sm font-medium hover:bg-slate-800 transition-all"
-            >
-              Hire Me
-            </a>
           </div>
-        </div>
+        )}
       </nav>
 
-      {/* ── Modal for Certificate Preview ── */}
+      {/* ── Certificate Modal ── */}
       {selectedCert && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60"
           onClick={() => setSelectedCert(null)}
         >
           <div
-            className="bg-white rounded-3xl overflow-hidden max-w-5xl w-full flex flex-col relative shadow-2xl transform scale-100 transition-transform duration-300 max-h-[95vh]"
-            onClick={e => e.stopPropagation()}
+            className="bg-white rounded-lg overflow-hidden max-w-5xl w-full flex flex-col relative shadow-2xl max-h-[95vh]"
+            onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setSelectedCert(null)}
-              className="absolute top-4 right-4 p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-full z-10 transition-colors"
+              className="absolute top-3 right-3 p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded z-10"
               aria-label="Close certificate preview"
             >
-              <X className="w-5 h-5"/>
+              <X className="w-5 h-5" />
             </button>
 
-            {/* PDF Viewer or Fallback Placeholder */}
             {selectedCert.pdfUrl ? (
               <div className="w-full bg-slate-100 border-b border-slate-200" style={{ height: '65vh', minHeight: '400px' }}>
                 <iframe
@@ -208,39 +182,35 @@ export default function App() {
                 />
               </div>
             ) : (
-              <div className="aspect-[4/3] md:aspect-[16/9] bg-gradient-to-br from-slate-100 to-slate-200 relative flex flex-col items-center justify-center p-8 text-center border-b border-slate-200">
+              <div className="aspect-[16/9] bg-slate-100 flex flex-col items-center justify-center p-8 text-center border-b border-slate-200">
                 {(() => {
                   const ModalIcon = getIcon(selectedCert.iconKey);
                   return (
-                    <div className="w-20 h-20 rounded-2xl bg-white/80 border border-slate-200/60 flex items-center justify-center mb-6 shadow-sm">
-                      <ModalIcon className="w-10 h-10 text-slate-400" />
+                    <div className="w-16 h-16 rounded bg-white border border-slate-200 flex items-center justify-center mb-5">
+                      <ModalIcon className="w-8 h-8 text-slate-400" />
                     </div>
                   );
                 })()}
-                <div className="max-w-lg">
-                  <h3 className="text-2xl md:text-3xl font-bold text-slate-800 mb-2">{selectedCert.title}</h3>
-                  <p className="text-lg text-slate-500 font-medium">Issued by {selectedCert.issuer}</p>
-                </div>
+                <h3 className="text-2xl font-bold text-slate-800 mb-1">{selectedCert.title}</h3>
+                <p className="text-slate-500">Issued by {selectedCert.issuer}</p>
               </div>
             )}
 
-            <div className="p-8 bg-white overflow-y-auto">
-              {/* Title (shown when PDF viewer is active, since title is not in the placeholder) */}
+            <div className="p-6 bg-white overflow-y-auto">
               {selectedCert.pdfUrl && (
-                <div className="mb-6">
-                  <h3 className="text-2xl font-bold text-slate-800 mb-1">{selectedCert.title}</h3>
-                  <p className="text-sm text-slate-500 font-medium">Issued by {selectedCert.issuer}</p>
+                <div className="mb-5">
+                  <h3 className="text-xl font-bold text-slate-800 mb-1">{selectedCert.title}</h3>
+                  <p className="text-sm text-slate-500">Issued by {selectedCert.issuer}</p>
                 </div>
               )}
 
-              {/* Status row */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-6">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-5">
                 <div>
-                  <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Status</p>
+                  <p className="font-mono text-[11px] text-slate-400 uppercase tracking-wider mb-1">Status</p>
                   {(() => {
                     const sStyle = getStatusStyle(selectedCert.status);
                     return (
-                      <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-sm font-medium ${sStyle.bg} ${sStyle.text}`}>
+                      <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-sm font-medium ${sStyle.bg} ${sStyle.text}`}>
                         <span className={`w-1.5 h-1.5 rounded-full ${sStyle.dot}`} />
                         {selectedCert.status}
                       </div>
@@ -248,19 +218,19 @@ export default function App() {
                   })()}
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Issue Date</p>
+                  <p className="font-mono text-[11px] text-slate-400 uppercase tracking-wider mb-1">Issue date</p>
                   <p className="text-sm font-medium text-slate-700">{selectedCert.date}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Category</p>
-                  <span className={`inline-flex px-3 py-1 rounded-full text-xs font-medium border ${getCategoryStyle(selectedCert.category)}`}>
+                  <p className="font-mono text-[11px] text-slate-400 uppercase tracking-wider mb-1">Category</p>
+                  <span className={`inline-flex px-2.5 py-1 rounded text-xs font-medium border ${getCategoryStyle(selectedCert.category)}`}>
                     {selectedCert.category}
                   </span>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Credential ID</p>
+                  <p className="font-mono text-[11px] text-slate-400 uppercase tracking-wider mb-1">Credential ID</p>
                   {selectedCert.credentialId ? (
-                    <p className="text-sm font-mono text-slate-700 bg-slate-50 px-2 py-1 rounded inline-block border border-slate-200/60">
+                    <p className="text-sm font-mono text-slate-700 bg-slate-50 px-2 py-1 rounded inline-block border border-slate-200">
                       {selectedCert.credentialId}
                     </p>
                   ) : (
@@ -269,35 +239,31 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Description */}
               {selectedCert.description && (
-                <div className="pt-6 border-t border-slate-100">
-                  <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Description</p>
+                <div className="pt-5 border-t border-slate-100">
+                  <p className="font-mono text-[11px] text-slate-400 uppercase tracking-wider mb-2">Description</p>
                   <p className="text-sm text-slate-600 leading-relaxed">{selectedCert.description}</p>
                 </div>
               )}
 
-              {/* PDF Actions */}
               {selectedCert.pdfUrl && (
-                <div className="pt-6 mt-6 border-t border-slate-100 flex flex-wrap gap-3">
+                <div className="pt-5 mt-5 border-t border-slate-100 flex flex-wrap gap-3">
                   <a
                     href={selectedCert.pdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-full text-sm font-medium transition-colors shadow-sm"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-orange-600 text-white rounded text-sm font-medium transition-colors"
                   >
-                    <ExternalLink className="w-4 h-4" />
-                    Open PDF
+                    <ExternalLink className="w-4 h-4" /> Open PDF
                   </a>
                   {selectedCert.credentialId && selectedCert.issuer.includes('Dicoding') && (
                     <a
                       href={`https://dicoding.com/certificates/${selectedCert.credentialId}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-full text-sm font-medium transition-colors border border-emerald-200"
+                      className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded text-sm font-medium border border-emerald-200"
                     >
-                      <BadgeCheck className="w-4 h-4" />
-                      Verify on Dicoding
+                      <BadgeCheck className="w-4 h-4" /> Verify on Dicoding
                     </a>
                   )}
                 </div>
@@ -307,315 +273,236 @@ export default function App() {
         </div>
       )}
 
-      {/* ── 1. Hero Section ── */}
-      <section className="relative pt-24 md:pt-32 pb-16 md:pb-24 px-6 max-w-[1440px] mx-auto">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <div className="space-y-8 relative z-10">
-            <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-50 text-amber-600 rounded-full text-sm font-medium border border-amber-200/50 mb-2">
-                <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-                Open for internship · Feb–May 2027
-              </div>
-              <h1 className="text-5xl md:text-7xl font-extrabold text-slate-900 tracking-tighter leading-[1.1]">
-                Saca Setya Wardana
-              </h1>
-              <h2 className="text-xl md:text-2xl text-blue-600 font-medium tracking-tight">
-                D4 Electronic Systems Engineering Technology Student
-              </h2>
+      {/* ── Hero ── */}
+      <header className="pt-24 md:pt-28 pb-10 px-6 max-w-[1200px] mx-auto">
+        <div className="grid lg:grid-cols-[1.25fr_1fr] gap-10 lg:gap-14 items-center">
+          <div>
+            <div className="inline-flex items-center gap-2 font-mono text-xs text-slate-700 bg-white border border-slate-300 rounded px-2.5 py-1 mb-6">
+              <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
+              OPEN FOR INTERNSHIP · FEB–MAY 2027
             </div>
-
-            <p className="text-lg md:text-xl text-slate-500 max-w-lg leading-relaxed">
-              Building embedded systems, electrical monitoring and computer-vision inspection: from the sensor in the field to a dashboard you can read.
+            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter leading-[1.02] text-slate-900">
+              Saca Setya<br />Wardana
+            </h1>
+            <p className="mt-4 text-lg md:text-xl text-orange-600 font-semibold tracking-tight">
+              Electronic Systems Engineering · E&amp;I Maintenance
             </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <a href="#projects" className="inline-flex items-center justify-center gap-2 bg-slate-900 text-white px-8 py-4 rounded-full font-medium hover:bg-slate-800 transition-all hover:shadow-lg hover:shadow-slate-900/20 active:scale-95">
-                View Projects <ArrowRight className="w-4 h-4" />
+            <p className="mt-5 text-lg text-slate-600 max-w-xl leading-relaxed">
+              Electronics repair, PLC automation, embedded monitoring and computer-vision inspection: from the sensor in the field to a dashboard you can read, with safety first.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#projects"
+                onClick={(e) => { e.preventDefault(); handleNavClick('#projects'); }}
+                className="inline-flex items-center gap-2 bg-slate-900 text-white px-6 py-3 rounded font-medium hover:bg-orange-600 transition-colors"
+              >
+                View projects <ArrowRight className="w-4 h-4" />
               </a>
-              <a href="/cv-saca-wardana.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-white text-slate-700 border border-slate-200 px-8 py-4 rounded-full font-medium hover:bg-slate-50 hover:border-slate-300 transition-all active:scale-95">
+              <a
+                href="/cv-saca-wardana.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-white text-slate-800 border border-slate-300 px-6 py-3 rounded font-medium hover:border-slate-900 transition-colors"
+              >
                 <Download className="w-4 h-4" /> Download CV
               </a>
-              <a href="#contact" className="inline-flex items-center justify-center gap-2 bg-blue-50 text-blue-600 border border-blue-100 px-8 py-4 rounded-full font-medium hover:bg-blue-100 transition-all active:scale-95">
-                Contact Me
+              <a
+                href="#contact"
+                onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); }}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded font-medium text-slate-700 hover:text-orange-600 transition-colors"
+              >
+                Contact
               </a>
             </div>
-
-            {/* Hero Stat Cards */}
-            <div className="grid grid-cols-2 gap-3 pt-4">
-              {HERO_STATS.map((stat) => {
-                const StatIcon = getIcon(stat.iconKey);
-                return (
-                  <div key={stat.label} className="flex items-center gap-3 bg-white border border-slate-200/60 rounded-2xl px-4 py-3.5 shadow-sm hover:shadow-md transition-all">
-                    <div className="w-9 h-9 bg-slate-100 rounded-xl flex items-center justify-center shrink-0">
-                      <StatIcon className="w-4 h-4 text-slate-600" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider truncate">{stat.label}</p>
-                      <p className="text-sm font-medium text-slate-700 truncate">{stat.value}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
           </div>
 
-          {/* Profile Photo Display */}
-          <div className="relative h-[400px] md:h-[600px] w-full rounded-[2.5rem] border border-slate-200/60 overflow-hidden group shadow-lg bg-slate-50 flex items-center justify-center">
-            {/* Soft decorative background glow */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(37,99,235,0.1)_0,transparent_100%)] z-0"></div>
-            <img 
-              src="/saca-profile.jpg" 
-              alt="Saca Setya Wardana" 
-              className="w-full h-full object-cover object-center relative z-10 transition-transform duration-700 group-hover:scale-[1.03]"
-            />
-            {/* Elegant overlay shadow */}
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent opacity-80 z-20 transition-opacity duration-500 group-hover:opacity-65 pointer-events-none"></div>
-            
-            {/* Bottom floating badge */}
-            <div className="absolute bottom-6 left-6 right-6 z-30 bg-white/90 backdrop-blur-md border border-white/20 rounded-2xl p-4 shadow-xl flex items-center justify-between transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100">
-              <div>
-                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Student &amp; Developer</p>
-                <p className="text-sm font-bold text-slate-800">Saca Setya Wardana</p>
-              </div>
-              <div className="w-8 h-8 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600">
-                <Cpu className="w-4 h-4" />
-              </div>
+          {/* Photo with drawing-style corner marks */}
+          <div className="relative mx-auto w-full max-w-md">
+            <div className="absolute -top-2 -left-2 w-6 h-6 border-t-2 border-l-2 border-slate-900" />
+            <div className="absolute -top-2 -right-2 w-6 h-6 border-t-2 border-r-2 border-slate-900" />
+            <div className="absolute -bottom-2 -left-2 w-6 h-6 border-b-2 border-l-2 border-slate-900" />
+            <div className="absolute -bottom-2 -right-2 w-6 h-6 border-b-2 border-r-2 border-slate-900" />
+            <div className="aspect-[4/5] bg-slate-200 overflow-hidden rounded-sm">
+              <img
+                src="/saca-profile.jpg"
+                alt="Saca Setya Wardana"
+                className="w-full h-full object-cover object-center"
+              />
             </div>
           </div>
         </div>
-      </section>
 
-      {/* ── 2. Bento Grid Overview ── */}
-      <section id="expertise" className="py-16 md:py-24 px-6 max-w-[1440px] mx-auto scroll-mt-20">
-        <SectionHeading
-          title="Core Expertise"
-          subtitle="A multidisciplinary approach blending software engineering with hardware architecture."
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 auto-rows-[minmax(180px,auto)]">
-          {/* Embedded Systems */}
-          <BentoCard className="md:col-span-2 md:row-span-2 bg-slate-900 text-white border-slate-800 hover:border-slate-700">
-            <div className="absolute top-0 right-0 p-8 opacity-10 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110">
-              <Cpu className="w-32 h-32" />
+        {/* Spec strip */}
+        <dl className="mt-12 grid grid-cols-2 lg:grid-cols-4 border border-slate-300 bg-white rounded divide-slate-300 divide-x divide-y lg:divide-y-0">
+          {SPECS.map((s) => (
+            <div key={s.k} className="p-4">
+              <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-1">{s.k}</dt>
+              <dd className="text-sm font-semibold text-slate-800 leading-snug">{s.v}</dd>
             </div>
-            <div className="relative z-10 flex flex-col h-full">
-              <Cpu className="w-10 h-10 text-amber-500 mb-6" />
-              <h3 className="text-2xl font-bold mb-3">Embedded Systems</h3>
-              <p className="text-slate-400 mb-8 max-w-sm">Designing and programming microcontroller-based solutions for automation, sensing, and robotics.</p>
-              <div className="flex flex-wrap gap-2 mt-auto">
-                {['ESP32', 'STM32', 'Arduino', 'Sensors', 'C/C++'].map(t => (
-                  <Badge key={t} className="bg-slate-800 text-slate-300 border-slate-700">{t}</Badge>
-                ))}
-              </div>
-            </div>
-          </BentoCard>
+          ))}
+        </dl>
+      </header>
 
-          {/* Web Development */}
-          <BentoCard className="md:col-span-1 md:row-span-2 flex flex-col">
-            <Code2 className="w-8 h-8 text-blue-600 mb-6 group-hover:-translate-y-1 transition-transform" />
-            <h3 className="text-xl font-bold mb-3 text-slate-900">Web Development</h3>
-            <p className="text-slate-500 text-sm mb-6 flex-grow">Building responsive, modern websites and applications for freelance clients.</p>
-            <div className="flex flex-wrap gap-2 mt-auto">
-              {['HTML/CSS', 'JavaScript', 'React', 'Tailwind'].map(t => (
-                <Badge key={t} className="bg-slate-50 text-slate-600 border-slate-200">{t}</Badge>
-              ))}
+      {/* ── 01 Achievements ── */}
+      <Section id="achievements" index="01" title="Achievements">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {ACHIEVEMENTS.map((a) => (
+            <div key={a.label} className="bg-white border border-slate-300 rounded p-5 flex flex-col">
+              <Trophy className="w-5 h-5 text-orange-600 mb-4" />
+              <h3 className="font-bold text-slate-900 leading-snug">{a.label}</h3>
+              <p className="text-sm text-slate-600 mt-2 flex-1">{a.detail}</p>
+              <p className="font-mono text-xs text-slate-400 mt-4">{a.date}</p>
             </div>
-          </BentoCard>
-
-          {/* Electronics Repair */}
-          <BentoCard className="md:col-span-1 md:row-span-1">
-            <div className="flex items-center gap-4 mb-4">
-              <div className="p-3 bg-amber-50 rounded-xl">
-                <Wrench className="w-6 h-6 text-amber-600 group-hover:rotate-12 transition-transform" />
-              </div>
-              <h3 className="text-lg font-bold text-slate-900">Electronics Repair</h3>
-            </div>
-            <p className="text-slate-500 text-sm">Mobile phones, laptops, troubleshooting, and hardware assembly.</p>
-          </BentoCard>
-
-          {/* CAD & Mechanical */}
-          <BentoCard className="md:col-span-1 md:row-span-1">
-            <div className="flex items-center gap-4 mb-4">
-              <div className="p-3 bg-blue-50 rounded-xl">
-                <PenTool className="w-6 h-6 text-blue-600 group-hover:-rotate-12 transition-transform" />
-              </div>
-              <h3 className="text-lg font-bold text-slate-900">CAD Design</h3>
-            </div>
-            <p className="text-slate-500 text-sm">Fusion 360 & SolidWorks prototyping.</p>
-          </BentoCard>
-
-          {/* Education */}
-          <BentoCard className="md:col-span-2 md:row-span-1 flex items-center gap-6">
-            <div className="hidden sm:flex flex-shrink-0 w-24 h-24 bg-slate-50 rounded-2xl border border-slate-200 items-center justify-center">
-              <GraduationCap className="w-10 h-10 text-slate-400 group-hover:-translate-y-1 transition-transform" />
-            </div>
-            <div>
-              <h3 className="text-xl font-bold text-slate-900 mb-1">State University of Malang</h3>
-              <p className="text-blue-600 font-medium mb-2">D4 Electronic Systems Engineering Technology</p>
-              <div className="flex items-center gap-3">
-                <Badge className="bg-emerald-50 text-emerald-700 border-emerald-200">GPA 3.82</Badge>
-                <span className="text-slate-500 text-sm">Applied Bachelor (D4) · 91 credits</span>
-              </div>
-            </div>
-          </BentoCard>
-
-          {/* 3D Printing */}
-          <BentoCard className="md:col-span-1 md:row-span-1">
-            <Printer className="w-8 h-8 text-slate-700 mb-4 group-hover:-translate-y-1 transition-transform" />
-            <h3 className="text-lg font-bold text-slate-900 mb-2">3D Printing</h3>
-            <p className="text-slate-500 text-sm">Creality Ender 3 Pro operation & maintenance.</p>
-          </BentoCard>
-
-          {/* AI & Cyber */}
-          <BentoCard className="md:col-span-1 md:row-span-1 bg-gradient-to-br from-slate-900 to-slate-800 text-white border-transparent">
-            <Shield className="w-8 h-8 text-amber-500 mb-4 group-hover:scale-110 transition-transform" />
-            <h3 className="text-lg font-bold mb-2">AI & Security</h3>
-            <p className="text-slate-400 text-sm">Cybersecurity & AI Mini Camp learning paths.</p>
-          </BentoCard>
+          ))}
         </div>
-      </section>
+      </Section>
 
-      {/* ── 2b. E&I Maintenance Focus ── */}
-      <section id="focus" className="py-8 md:py-12 px-6 max-w-[1440px] mx-auto scroll-mt-20">
-        <SectionHeading title={FOCUS.title} subtitle={FOCUS.intro} />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <BentoCard>
-            <h3 className="text-lg font-bold text-slate-900 mb-4">Already done</h3>
-            <ul className="space-y-3 text-slate-600">
-              {FOCUS.have.map((x) => (
-                <li key={x} className="flex gap-3"><CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />{x}</li>
-              ))}
-            </ul>
-          </BentoCard>
-          <BentoCard className="bg-blue-50/50 border-blue-200">
-            <h3 className="text-lg font-bold text-slate-900 mb-4">Currently learning</h3>
-            <ul className="space-y-3 text-slate-600">
-              {FOCUS.learning.map((x) => (
-                <li key={x} className="flex gap-3"><ArrowRight className="w-5 h-5 text-blue-600 shrink-0 mt-0.5" />{x}</li>
-              ))}
-            </ul>
-          </BentoCard>
-        </div>
-      </section>
-
-      {/* ── 3. Featured Projects ── */}
-      <section id="projects" className="py-16 md:py-24 px-6 max-w-[1440px] mx-auto scroll-mt-20">
-        <SectionHeading
-          title="Featured Projects"
-          subtitle="Each project carries its real status: prototype, proposal, or ongoing research."
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {/* ── 02 Projects ── */}
+      <Section
+        id="projects"
+        index="02"
+        title="Projects"
+        subtitle="Each project carries its real status: prototype, competition result, or ongoing research."
+      >
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {PROJECTS.map((project) => {
             const ProjectIcon = getIcon(project.iconKey);
             return (
-              <div key={project.title} className="group flex flex-col rounded-[2rem] bg-white border border-slate-200/60 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-slate-200/50 hover:-translate-y-2 transition-all duration-300">
-                <div className="h-36 bg-slate-100 relative overflow-hidden flex items-center justify-center border-b border-slate-100">
-                  <ProjectIcon className="w-14 h-14 text-slate-300 group-hover:scale-110 transition-transform duration-700" />
-                </div>
-                <div className="p-8 flex flex-col flex-1">
-                  <div className="mb-4 flex flex-wrap gap-2">
-                    <Badge className="bg-amber-50 text-amber-700 border-amber-200">{project.tag}</Badge>
-                    <Badge className="bg-blue-50 text-blue-700 border-blue-200">{project.status}</Badge>
+              <article
+                key={project.title}
+                className="group flex flex-col bg-white border border-slate-300 rounded hover:border-slate-900 transition-colors"
+              >
+                <div className="flex items-center justify-between px-5 pt-5">
+                  <div className="w-10 h-10 rounded bg-slate-100 group-hover:bg-orange-50 flex items-center justify-center transition-colors">
+                    <ProjectIcon className="w-5 h-5 text-slate-600 group-hover:text-orange-600 transition-colors" />
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-900 mb-3">{project.title}</h3>
-                  <p className="text-slate-500 mb-6 flex-1">{project.description}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.stack.map((s) => (
-                      <Badge key={s} className="bg-slate-50 text-slate-600 border-slate-200">{s}</Badge>
-                    ))}
+                  <Tag>{project.tag}</Tag>
+                </div>
+                <div className="p-5 flex flex-col flex-1">
+                  <h3 className="text-lg font-bold text-slate-900 leading-snug mb-2">{project.title}</h3>
+                  <div className="mb-3"><Tag tone="accent">{project.status}</Tag></div>
+                  <p className="text-sm text-slate-600 leading-relaxed flex-1">{project.description}</p>
+                  <div className="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-slate-100">
+                    {project.stack.map((s) => <Tag key={s}>{s}</Tag>)}
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>
-      </section>
+      </Section>
 
-      {/* ── 4. Technical Skills & Tools ── */}
-      <section id="skills" className="py-16 md:py-24 px-6 max-w-[1440px] mx-auto border-t border-slate-200/60 scroll-mt-20">
-        <SectionHeading
-          title="Technical Skills & Tools"
-          subtitle="A comprehensive toolkit spanning programming, hardware, web development, and design."
-        />
+      {/* ── 03 Focus ── */}
+      <Section id="focus" index="03" title={FOCUS.title} subtitle={FOCUS.intro}>
+        <div className="grid md:grid-cols-2 gap-5">
+          <div className="bg-white border border-slate-300 rounded p-6">
+            <h3 className="font-mono text-xs uppercase tracking-wider text-slate-500 mb-4">Already done</h3>
+            <ul className="space-y-3 text-slate-700">
+              {FOCUS.have.map((x) => (
+                <li key={x} className="flex gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />{x}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="bg-white border border-dashed border-slate-400 rounded p-6">
+            <h3 className="font-mono text-xs uppercase tracking-wider text-slate-500 mb-4">Currently learning</h3>
+            <ul className="space-y-3 text-slate-700">
+              {FOCUS.learning.map((x) => (
+                <li key={x} className="flex gap-3">
+                  <Circle className="w-5 h-5 text-orange-500 shrink-0 mt-0.5" />{x}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
+      {/* ── 04 Experience ── */}
+      <Section id="experience" index="04" title="Experience">
+        <div className="space-y-5">
+          {EXPERIENCE.map((e) => (
+            <div key={e.role} className="grid md:grid-cols-[220px_1fr] gap-3 md:gap-8 bg-white border border-slate-300 rounded p-6">
+              <div>
+                <p className="font-mono text-xs text-orange-600 font-semibold">{e.date}</p>
+                <p className="text-sm text-slate-500 mt-1">{e.org}</p>
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-slate-900 mb-3">{e.role}</h3>
+                <ul className="space-y-2 text-slate-600 text-sm leading-relaxed">
+                  {e.points.map((p) => (
+                    <li key={p} className="flex gap-3"><span className="mt-2 w-1.5 h-1.5 bg-slate-900 shrink-0" />{p}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* ── 05 Skills ── */}
+      <Section id="skills" index="05" title="Technical Skills & Tools">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {SKILL_GROUPS.map((group) => {
             const GroupIcon = getIcon(group.iconKey);
-            const hover = getHoverColor(group.hoverColor);
             return (
-              <div key={group.title} className="space-y-6 group">
-                <div className={`w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center transition-all ${hover.iconBg}`}>
-                  <GroupIcon className={`w-6 h-6 text-slate-700 transition-colors ${hover.iconText}`} />
+              <div key={group.title} className="bg-white border border-slate-300 rounded p-5">
+                <div className="flex items-center gap-3 mb-4">
+                  <GroupIcon className="w-5 h-5 text-orange-600" />
+                  <h3 className="font-bold text-slate-900">{group.title}</h3>
                 </div>
-                <h3 className="text-lg font-bold text-slate-900">{group.title}</h3>
                 <div className="flex flex-wrap gap-2">
-                  {group.skills.map(skill => (
-                    <SkillChip key={skill.name} skill={skill} />
-                  ))}
+                  {group.skills.map((skill) => <SkillChip key={skill.name} skill={skill} />)}
                 </div>
               </div>
             );
           })}
         </div>
-      </section>
+      </Section>
 
-      {/* ── 5. Training & Exposure ── */}
-      <section id="training" className="py-16 md:py-24 px-6 max-w-[1440px] mx-auto bg-slate-900 text-white rounded-[3rem] my-12 mx-4 md:mx-auto scroll-mt-20">
-        <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">Training & Exposure</h2>
-            <p className="text-slate-400">Continuous learning paths across software, AI, and cybersecurity.</p>
-          </div>
-
-          <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-slate-800">
-            {TRAINING_TIMELINE.map((item, idx) => (
-              <div key={idx} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-slate-900 bg-slate-800 group-hover:bg-blue-500 group-hover:scale-110 transition-all text-slate-400 group-hover:text-white shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-[0_0_0_4px_#0f172a] z-10">
-                  <CheckCircle2 className="w-5 h-5" />
-                </div>
-                <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-6 rounded-2xl bg-slate-800/50 border border-slate-700/50 hover:bg-slate-800 transition-colors">
-                  <h3 className="font-bold text-lg mb-1">{item.title}</h3>
-                  <p className="text-slate-400 text-sm">{item.description}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 6. Scholarships, Events & Activities ── */}
-      <section id="activities" className="py-16 md:py-24 px-6 max-w-[1440px] mx-auto border-t border-slate-200/60 scroll-mt-20">
-        <SectionHeading
-          title="Scholarships, Events & Activities"
-          subtitle="Programs, training, and activities that shape my growth as an engineer and developer."
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* ── 06 Activities & Scholarships ── */}
+      <Section
+        id="activities"
+        index="06"
+        title="Scholarships, Events & Activities"
+        subtitle="Scholarships, programs and training that shaped my growth as an engineer."
+      >
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {ACTIVITIES.map((activity) => (
             <ActivityCard key={activity.id} activity={activity} />
           ))}
         </div>
-      </section>
 
-      {/* ── 7. Certificates & Credentials Gallery ── */}
-      <section id="certificates" className="py-16 md:py-24 px-6 max-w-[1440px] mx-auto border-t border-slate-200/60 scroll-mt-20">
-        <SectionHeading
-          title="Certificates & Credentials"
-          subtitle="A curated collection of learning achievements, technical training, and professional development certificates."
-        />
+        <div className="mt-10">
+          <h3 className="font-mono text-xs uppercase tracking-wider text-slate-500 mb-4">Training &amp; exposure</h3>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-slate-300 border border-slate-300 rounded overflow-hidden">
+            {TRAINING_TIMELINE.map((item) => (
+              <div key={item.title} className="bg-white p-4">
+                <p className="font-semibold text-slate-900 text-sm">{item.title}</p>
+                <p className="text-xs text-slate-500 mt-1">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Section>
 
-        {/* Filter Chips */}
-        <div className="flex flex-wrap gap-2 mb-10">
-          {CERT_FILTERS.map(filter => (
+      {/* ── 07 Certificates ── */}
+      <Section
+        id="certificates"
+        index="07"
+        title="Certificates & Credentials"
+        subtitle="Open a card to preview the certificate or verify it with the issuer."
+      >
+        <div className="flex flex-wrap gap-2 mb-8">
+          {CERT_FILTERS.map((filter) => (
             <button
               key={filter}
               onClick={() => setActiveFilter(filter)}
               aria-label={`Filter certificates by ${filter}`}
-              className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 ${
+              className={`px-4 py-1.5 rounded text-sm font-medium border transition-colors ${
                 activeFilter === filter
-                  ? 'bg-slate-900 text-white shadow-md'
-                  : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:bg-slate-50'
+                  ? 'bg-slate-900 text-white border-slate-900'
+                  : 'bg-white text-slate-600 border-slate-300 hover:border-slate-900'
               }`}
             >
               {filter}
@@ -623,128 +510,104 @@ export default function App() {
           ))}
         </div>
 
-        {/* Certificates Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredCerts.map((cert) => (
-            <CredentialCard
-              key={cert.id}
-              cert={cert}
-              onClick={() => setSelectedCert(cert)}
-            />
+            <CredentialCard key={cert.id} cert={cert} onClick={() => setSelectedCert(cert)} />
           ))}
         </div>
 
-        {/* Empty State */}
         {filteredCerts.length === 0 && (
-          <div className="py-20 text-center bg-white rounded-[2rem] border border-dashed border-slate-300">
-            <div className="w-16 h-16 bg-slate-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
-              <Search className="w-8 h-8 text-slate-300" />
-            </div>
-            <p className="text-slate-500 font-medium mb-1">No certificates found</p>
-            <p className="text-sm text-slate-400">Try selecting a different category filter.</p>
+          <div className="py-16 text-center bg-white rounded border border-dashed border-slate-300">
+            <Search className="w-8 h-8 text-slate-300 mx-auto mb-3" />
+            <p className="text-slate-500 font-medium">No certificates found</p>
+            <p className="text-sm text-slate-400">Try a different category.</p>
           </div>
         )}
-      </section>
+      </Section>
 
-      {/* ── 8. Contact Section ── */}
-      <section id="contact" className="py-16 md:py-24 px-6 max-w-[1440px] mx-auto border-t border-slate-200/60 scroll-mt-20">
-        <div className="grid lg:grid-cols-2 gap-16">
+      {/* ── 08 Contact ── */}
+      <Section id="contact" index="08" title="Contact">
+        <div className="grid lg:grid-cols-2 gap-10">
           <div>
-            <SectionHeading
-              title="Let's build something."
-              subtitle="Interested in collaborating or have an internship opportunity? Reach out."
-            />
-
-            <div className="space-y-6 mt-8">
-              <a href="mailto:sacabwi777@gmail.com" className="flex items-center gap-4 text-slate-600 hover:text-blue-600 transition-colors group" aria-label="Send email">
-                <div className="w-12 h-12 bg-white border border-slate-200 rounded-full flex items-center justify-center group-hover:border-blue-200 group-hover:bg-blue-50 transition-colors">
-                  <Mail className="w-5 h-5" />
-                </div>
-                <span className="font-medium text-lg">sacabwi777@gmail.com</span>
+            <p className="text-xl text-slate-800 font-semibold max-w-md">
+              Looking for an E&amp;I Maintenance internship, February to May 2027. Reach out for opportunities or collaboration.
+            </p>
+            <div className="mt-8 space-y-4">
+              <a href="mailto:sacabwi777@gmail.com" className="flex items-center gap-4 text-slate-700 hover:text-orange-600 transition-colors" aria-label="Send email">
+                <span className="w-11 h-11 bg-white border border-slate-300 rounded flex items-center justify-center"><Mail className="w-5 h-5" /></span>
+                <span className="font-medium">sacabwi777@gmail.com</span>
               </a>
-              <a href="tel:+6281246521669" className="flex items-center gap-4 text-slate-600 hover:text-blue-600 transition-colors group">
-                <div className="w-12 h-12 bg-white border border-slate-200 rounded-full flex items-center justify-center group-hover:border-blue-200 group-hover:bg-blue-50 transition-colors">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <span className="font-medium text-lg">+62 812-4652-1669</span>
+              <a href="tel:+6281246521669" className="flex items-center gap-4 text-slate-700 hover:text-orange-600 transition-colors">
+                <span className="w-11 h-11 bg-white border border-slate-300 rounded flex items-center justify-center"><Phone className="w-5 h-5" /></span>
+                <span className="font-medium">+62 812-4652-1669</span>
               </a>
-              <div className="flex items-center gap-4 text-slate-600 group">
-                <div className="w-12 h-12 bg-white border border-slate-200 rounded-full flex items-center justify-center">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <span className="font-medium text-lg">Malang, Indonesia</span>
+              <div className="flex items-center gap-4 text-slate-700">
+                <span className="w-11 h-11 bg-white border border-slate-300 rounded flex items-center justify-center"><MapPin className="w-5 h-5" /></span>
+                <span className="font-medium">Banyuwangi / Malang, Indonesia</span>
               </div>
             </div>
-
-            <div className="flex gap-4 mt-12">
-              <a href="https://www.linkedin.com/in/saca-setya-wardana-9655b6359" target="_blank" rel="noopener noreferrer" className="p-4 bg-white border border-slate-200 rounded-2xl hover:bg-slate-50 hover:-translate-y-1 transition-all text-slate-700" aria-label="LinkedIn profile">
-                <Linkedin className="w-6 h-6" />
+            <div className="flex gap-3 mt-8">
+              <a href="https://www.linkedin.com/in/saca-setya-wardana-9655b6359" target="_blank" rel="noopener noreferrer" className="p-3 bg-white border border-slate-300 rounded hover:border-slate-900 transition-colors" aria-label="LinkedIn profile">
+                <Linkedin className="w-5 h-5" />
               </a>
-              <a href="https://github.com/Saca2346" target="_blank" rel="noopener noreferrer" className="p-4 bg-white border border-slate-200 rounded-2xl hover:bg-slate-50 hover:-translate-y-1 transition-all text-slate-700" aria-label="GitHub profile">
-                <Github className="w-6 h-6" />
+              <a href="https://github.com/Saca2346" target="_blank" rel="noopener noreferrer" className="p-3 bg-white border border-slate-300 rounded hover:border-slate-900 transition-colors" aria-label="GitHub profile">
+                <Github className="w-5 h-5" />
               </a>
             </div>
           </div>
 
-          {/* Contact Form */}
-          <div className="bg-white p-8 md:p-10 rounded-[2.5rem] border border-slate-200/60 shadow-xl shadow-slate-200/20">
-            <form
-              className="space-y-6"
-              onSubmit={(e) => {
-                e.preventDefault();
-                const f = new FormData(e.currentTarget);
-                const name = String(f.get('name') || '');
-                const email = String(f.get('email') || '');
-                const message = String(f.get('message') || '');
-                const subject = encodeURIComponent(`Message from ${name || 'portfolio visitor'}`);
-                const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-                window.location.href = `mailto:sacabwi777@gmail.com?subject=${subject}&body=${body}`;
-              }}
-            >
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-900 px-1">Name</label>
+          <form
+            className="bg-white border border-slate-300 rounded p-6 space-y-5"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const f = new FormData(e.currentTarget);
+              const name = String(f.get('name') || '');
+              const email = String(f.get('email') || '');
+              const message = String(f.get('message') || '');
+              const subject = encodeURIComponent(`Message from ${name || 'portfolio visitor'}`);
+              const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+              window.location.href = `mailto:sacabwi777@gmail.com?subject=${subject}&body=${body}`;
+            }}
+          >
+            {[
+              { label: 'Name', name: 'name', type: 'text', ph: 'Your name' },
+              { label: 'Email', name: 'email', type: 'email', ph: 'you@example.com' },
+            ].map((f) => (
+              <div key={f.name} className="space-y-1.5">
+                <label className="font-mono text-[11px] uppercase tracking-wider text-slate-500">{f.label}</label>
                 <input
-                  type="text"
-                  name="name"
+                  type={f.type}
+                  name={f.name}
                   required
-                  placeholder="John Doe"
-                  className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                  placeholder={f.ph}
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-orange-500/20"
                 />
               </div>
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-900 px-1">Email</label>
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  placeholder="john@example.com"
-                  className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
-                />
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-900 px-1">Message</label>
-                <textarea
-                  rows={4}
-                  name="message"
-                  required
-                  placeholder="How can we work together?"
-                  className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all resize-none"
-                ></textarea>
-              </div>
-              <button className="w-full py-4 bg-slate-900 text-white rounded-2xl font-medium hover:bg-slate-800 transition-colors active:scale-[0.98]">
-                Send via Email
-              </button>
-              <p className="text-xs text-slate-400 text-center">Opens your email app with the message pre-filled.</p>
-            </form>
-          </div>
+            ))}
+            <div className="space-y-1.5">
+              <label className="font-mono text-[11px] uppercase tracking-wider text-slate-500">Message</label>
+              <textarea
+                rows={4}
+                name="message"
+                required
+                placeholder="How can we work together?"
+                className="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded focus:outline-none focus:border-slate-900 focus:ring-2 focus:ring-orange-500/20 resize-none"
+              />
+            </div>
+            <button className="w-full py-3 bg-slate-900 text-white rounded font-medium hover:bg-orange-600 transition-colors">
+              Send via email
+            </button>
+            <p className="text-xs text-slate-400 text-center">Opens your email app with the message pre-filled.</p>
+          </form>
         </div>
-      </section>
+      </Section>
 
-      {/* ── Footer ── */}
-      <footer className="py-8 text-center text-slate-500 text-sm border-t border-slate-200/60 mt-8">
-        <p>© {new Date().getFullYear()} Saca Setya Wardana. Built with React & Tailwind CSS.</p>
+      <footer className="border-t border-slate-300 mt-8">
+        <div className="max-w-[1200px] mx-auto px-6 py-6 flex flex-col sm:flex-row justify-between gap-2 text-xs text-slate-500 font-mono">
+          <p>© {new Date().getFullYear()} Saca Setya Wardana</p>
+          <p>React · Tailwind CSS</p>
+        </div>
       </footer>
-
     </div>
   );
 }
