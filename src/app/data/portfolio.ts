@@ -489,6 +489,8 @@ export const ACTIVITIES: Activity[] = [
     status: 'Ongoing',
     description: 'University scholarship for Banyuwangi students from the Tujuh Bukit gold mine operator.',
     iconKey: 'badgeCheck',
+    // Excerpt only: own row of the 2024 recipient list. Never publish the full list (other recipients' data).
+    proof: '/achievements/bsi-scholarship-2024.jpg',
   },
   {
     id: 3,
@@ -572,6 +574,57 @@ export const ACHIEVEMENTS: Achievement[] = [
   { label: '3rd Place, Scientific Paper (KTI)', detail: 'LKTIEN 2026, Formadiksi UM, Universitas Negeri Malang', date: 'Aug 2026', number: 'No. 21.8.5/UN32.18.2/KM/2026', proof: '/achievements/lktien-2026.jpg' },
   { label: 'University-level Finalist', detail: 'GELASTIK 2026, Universitas Negeri Malang: TUBERIO AI', date: 'Aug 2026', number: 'No. 24.8.511/UN32.18/KM/2026' },
   { label: '1st Winner, Paper', detail: 'ISSIC 2025, Vocaspira Fest, FV UM', date: 'May 2025', proof: '/achievements/issic-2025.jpg' },
+];
+
+// ─── Papers ─────────────────────────────────────────────────────────────────
+// Competition and conference manuscripts. Write "published" only after the official journal page exists:
+// the e-commerce manuscript carries DOI 10.56705/ijodas.v6i2.300, but that DOI belongs to another article (checked Dec 2026).
+// No PDFs are linked: none is officially published, and the manuscripts list co-authors' emails and student IDs.
+
+export interface Paper {
+  title: string;
+  authors: string;   // as in the manuscript; the owner's name is highlighted in the UI
+  venue: string;
+  result?: string;
+  status: string;
+  year: string;
+}
+
+export const OWNER_AUTHOR_NAME = 'S. S. Wardana';
+
+export const PAPERS: Paper[] = [
+  {
+    title: 'Predicting the Sales Potential of E-Commerce Products Using Decision Trees, Random Forest, and Support Vector Machine',
+    authors: 'Xitoyuri, S. S. Wardana, A. N. Handayani, et al.',
+    venue: 'IC-SAET 2026, Faculty of Vocational Studies, UM',
+    result: 'Gold Medal, Best Paper',
+    status: 'Journal version not yet published',
+    year: '2026',
+  },
+  {
+    title: 'Smart ROV With AIoT and YOLO for Crack Monitoring and Reservoir Water Quality Analysis',
+    authors: 'S. S. Wardana, P. A. Ardiansyah, R. U. Z. Dinata, A. G. Sirait, D. Septa, S. N. Saputra',
+    venue: 'AIoTIE 2026, UiTM Pulau Pinang',
+    result: 'Silver Medal',
+    status: 'Extended abstract',
+    year: '2026',
+  },
+  {
+    title: 'TUBERIO AI: Platform Skrining Dini Tuberkulosis Berbasis Digital Biomarker Suara Batuk Menggunakan Automatic Recording Quality Assessment dan Speech Foundation Model',
+    authors: 'S. N. Saputra, G. R. Davasco, S. S. Wardana',
+    venue: 'LKTIEN 2026, Formadiksi UM',
+    result: '3rd Place, Scientific Paper (KTI)',
+    status: 'Competition paper',
+    year: '2026',
+  },
+  {
+    title: 'TUBERIO AI: Platform Skrining Dini Tuberkulosis Berbasis Suara Batuk dengan Kecerdasan Buatan',
+    authors: 'G. R. Davasco, S. N. Saputra, S. S. Wardana, S. N. Mustika',
+    venue: 'GELASTIK 2026, Universitas Negeri Malang',
+    result: 'University-level finalist',
+    status: 'Competition paper',
+    year: '2026',
+  },
 ];
 
 // ─── Experience ─────────────────────────────────────────────────────────────

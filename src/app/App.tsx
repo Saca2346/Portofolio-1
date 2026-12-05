@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import {
   Cpu, ArrowRight, Download, ExternalLink, Github, Linkedin, MapPin, Phone,
-  Mail, CheckCircle2, BadgeCheck, X, Search, Menu, Trophy, Circle, Eye,
+  Mail, CheckCircle2, BadgeCheck, X, Search, Menu, Trophy, Circle, Eye, FileText,
 } from 'lucide-react';
 
 // Data & Components
 import {
   CERTIFICATES, CERT_FILTERS, SKILL_GROUPS, TRAINING_TIMELINE, ACTIVITIES,
-  PROJECTS, FOCUS, ACHIEVEMENTS, EXPERIENCE,
+  PROJECTS, FOCUS, ACHIEVEMENTS, EXPERIENCE, PAPERS, OWNER_AUTHOR_NAME,
 } from './data/portfolio';
 import type { Certificate } from './data/portfolio';
 import { getIcon, getCategoryStyle, getStatusStyle } from './components/iconMap';
@@ -80,6 +80,7 @@ const ProtectedViewer = ({ src, title }: { src: string; title: string }) => {
 
 const NAV_LINKS = [
   { label: 'Achievements', href: '#achievements' },
+  { label: 'Papers', href: '#papers' },
   { label: 'Projects', href: '#projects' },
   { label: 'Focus', href: '#focus' },
   { label: 'Experience', href: '#experience' },
@@ -403,10 +404,40 @@ export default function App() {
         </div>
       </Section>
 
-      {/* ── 02 Projects ── */}
+      {/* ── 02 Papers ── */}
+      <Section
+        id="papers"
+        index="02"
+        title="Papers"
+        subtitle="Competition and conference manuscripts behind the results above. None is listed as a journal publication until it is officially published."
+      >
+        <ol className="divide-y divide-slate-200 border-y border-slate-300 bg-white">
+          {PAPERS.map((p) => {
+            const [before, after] = p.authors.split(OWNER_AUTHOR_NAME);
+            return (
+              <li key={p.title} className="flex gap-4 p-5">
+                <FileText className="w-5 h-5 text-orange-600 shrink-0 mt-0.5" />
+                <div className="min-w-0">
+                  <h3 className="font-bold text-slate-900 leading-snug">{p.title}</h3>
+                  <p className="text-sm text-slate-600 mt-1">
+                    {after === undefined ? p.authors : (<>{before}<span className="font-semibold text-slate-900">{OWNER_AUTHOR_NAME}</span>{after}</>)}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 mt-3">
+                    <span className="font-mono text-xs text-slate-500">{p.venue} · {p.year}</span>
+                    {p.result && <Tag tone="accent">{p.result}</Tag>}
+                    <Tag>{p.status}</Tag>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </Section>
+
+      {/* ── 03 Projects ── */}
       <Section
         id="projects"
-        index="02"
+        index="03"
         title="Projects"
         subtitle="Each project carries its real status: prototype, competition result, or ongoing research."
       >
@@ -438,8 +469,8 @@ export default function App() {
         </div>
       </Section>
 
-      {/* ── 03 Focus ── */}
-      <Section id="focus" index="03" title={FOCUS.title} subtitle={FOCUS.intro}>
+      {/* ── 04 Focus ── */}
+      <Section id="focus" index="04" title={FOCUS.title} subtitle={FOCUS.intro}>
         <div className="grid md:grid-cols-2 gap-5">
           <div className="bg-white border border-slate-300 rounded p-6">
             <h3 className="font-mono text-xs uppercase tracking-wider text-slate-500 mb-4">Already done</h3>
@@ -464,8 +495,8 @@ export default function App() {
         </div>
       </Section>
 
-      {/* ── 04 Experience ── */}
-      <Section id="experience" index="04" title="Experience">
+      {/* ── 05 Experience ── */}
+      <Section id="experience" index="05" title="Experience">
         <div className="space-y-5">
           {EXPERIENCE.map((e) => (
             <div key={e.role} className="grid md:grid-cols-[220px_1fr] gap-3 md:gap-8 bg-white border border-slate-300 rounded p-6">
@@ -486,8 +517,8 @@ export default function App() {
         </div>
       </Section>
 
-      {/* ── 05 Skills ── */}
-      <Section id="skills" index="05" title="Technical Skills & Tools">
+      {/* ── 06 Skills ── */}
+      <Section id="skills" index="06" title="Technical Skills & Tools">
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {SKILL_GROUPS.map((group) => {
             const GroupIcon = getIcon(group.iconKey);
@@ -506,10 +537,10 @@ export default function App() {
         </div>
       </Section>
 
-      {/* ── 06 Activities & Scholarships ── */}
+      {/* ── 07 Activities & Scholarships ── */}
       <Section
         id="activities"
-        index="06"
+        index="07"
         title="Scholarships, Events & Activities"
         subtitle="Scholarships, programs and training that shaped my growth as an engineer."
       >
@@ -536,10 +567,10 @@ export default function App() {
         </div>
       </Section>
 
-      {/* ── 07 Certificates ── */}
+      {/* ── 08 Certificates ── */}
       <Section
         id="certificates"
-        index="07"
+        index="08"
         title="Certificates & Credentials"
         subtitle="Open a card to preview the certificate or verify it with the issuer."
       >
@@ -575,8 +606,8 @@ export default function App() {
         )}
       </Section>
 
-      {/* ── 08 Contact ── */}
-      <Section id="contact" index="08" title="Contact">
+      {/* ── 09 Contact ── */}
+      <Section id="contact" index="09" title="Contact">
         <div className="grid lg:grid-cols-2 gap-10">
           <div>
             <p className="text-xl text-slate-800 font-semibold max-w-md">
