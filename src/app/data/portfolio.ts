@@ -446,7 +446,7 @@ export const ACTIVITIES: Activity[] = [
     id: 2,
     title: 'DBS Foundation Coding Camp',
     organizer: 'DBS Foundation / Dicoding',
-    date: '2022–2024',
+    date: 'Oct 2025',
     type: 'Scholarship',
     status: 'Completed',
     description: 'Scholarship-based coding training delivered through Dicoding.',
