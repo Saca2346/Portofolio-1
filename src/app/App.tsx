@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   Cpu, ArrowRight, Download, ExternalLink, Github, Linkedin, MapPin, Phone,
-  Mail, CheckCircle2, BadgeCheck, X, Search, Menu, Trophy, Circle,
+  Mail, CheckCircle2, BadgeCheck, X, Search, Menu, Trophy, Circle, Eye,
 } from 'lucide-react';
 
 // Data & Components
@@ -43,6 +43,39 @@ const Section = ({
   </section>
 );
 
+
+// ─── View-only certificate viewer ───────────────────────────────────────────
+// Shows a certificate without download controls. This only removes the normal ways to save it;
+// it cannot stop screenshots or someone who inspects the page.
+
+const ProtectedViewer = ({ src, title }: { src: string; title: string }) => {
+  const isPdf = src.toLowerCase().endsWith('.pdf');
+  const block = (e: React.SyntheticEvent) => e.preventDefault();
+  return (
+    <div className="no-save relative w-full bg-slate-100 border-b border-slate-200" onContextMenu={block}>
+      {isPdf ? (
+        <>
+          <iframe
+            src={`${src}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
+            title={`Certificate: ${title}`}
+            className="w-full"
+            style={{ border: 'none', height: '65vh', minHeight: '400px' }}
+          />
+          <div className="absolute inset-0" onContextMenu={block} />
+        </>
+      ) : (
+        <img
+          src={src}
+          alt={title}
+          draggable={false}
+          onDragStart={block}
+          className="w-full max-h-[65vh] object-contain mx-auto"
+        />
+      )}
+    </div>
+  );
+};
+
 // ─── Navigation ─────────────────────────────────────────────────────────────
 
 const NAV_LINKS = [
@@ -61,6 +94,7 @@ const NAV_LINKS = [
 export default function App() {
   const [activeFilter, setActiveFilter] = useState('All');
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
+  const [viewer, setViewer] = useState<{ title: string; src: string } | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -173,14 +207,7 @@ export default function App() {
             </button>
 
             {selectedCert.pdfUrl ? (
-              <div className="w-full bg-slate-100 border-b border-slate-200" style={{ height: '65vh', minHeight: '400px' }}>
-                <iframe
-                  src={selectedCert.pdfUrl}
-                  title={`Certificate: ${selectedCert.title}`}
-                  className="w-full h-full"
-                  style={{ border: 'none' }}
-                />
-              </div>
+              <ProtectedViewer src={selectedCert.pdfUrl} title={selectedCert.title} />
             ) : (
               <div className="aspect-[16/9] bg-slate-100 flex flex-col items-center justify-center p-8 text-center border-b border-slate-200">
                 {(() => {
@@ -248,14 +275,6 @@ export default function App() {
 
               {selectedCert.pdfUrl && (
                 <div className="pt-5 mt-5 border-t border-slate-100 flex flex-wrap gap-3">
-                  <a
-                    href={selectedCert.pdfUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-orange-600 text-white rounded text-sm font-medium transition-colors"
-                  >
-                    <ExternalLink className="w-4 h-4" /> Open PDF
-                  </a>
                   {selectedCert.credentialId && selectedCert.issuer.includes('Dicoding') && (
                     <a
                       href={`https://dicoding.com/certificates/${selectedCert.credentialId}`}
@@ -268,6 +287,22 @@ export default function App() {
                   )}
                 </div>
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Achievement certificate viewer ── */}
+      {viewer && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60" onClick={() => setViewer(null)}>
+          <div className="bg-white rounded-lg overflow-hidden max-w-4xl w-full relative shadow-2xl max-h-[95vh]" onClick={(e) => e.stopPropagation()}>
+            <button onClick={() => setViewer(null)} className="absolute top-3 right-3 p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded z-10" aria-label="Close">
+              <X className="w-5 h-5" />
+            </button>
+            <ProtectedViewer src={viewer.src} title={viewer.title} />
+            <div className="p-4">
+              <h3 className="font-bold text-slate-900">{viewer.title}</h3>
+              <p className="text-xs text-slate-400 mt-1">View only.</p>
             </div>
           </div>
         </div>
@@ -345,13 +380,24 @@ export default function App() {
 
       {/* ── 01 Achievements ── */}
       <Section id="achievements" index="01" title="Achievements">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {ACHIEVEMENTS.map((a) => (
             <div key={a.label} className="bg-white border border-slate-300 rounded p-5 flex flex-col">
               <Trophy className="w-5 h-5 text-orange-600 mb-4" />
               <h3 className="font-bold text-slate-900 leading-snug">{a.label}</h3>
-              <p className="text-sm text-slate-600 mt-2 flex-1">{a.detail}</p>
-              <p className="font-mono text-xs text-slate-400 mt-4">{a.date}</p>
+              <p className="text-sm text-slate-600 mt-2">{a.detail}</p>
+              {a.number && <p className="font-mono text-[11px] text-slate-500 mt-3 break-words">{a.number}</p>}
+              <div className="mt-auto pt-4 flex items-center justify-between">
+                <p className="font-mono text-xs text-slate-400">{a.date}</p>
+                {a.proof && (
+                  <button
+                    onClick={() => setViewer({ title: a.label, src: a.proof! })}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-orange-700 hover:text-slate-900"
+                  >
+                    <Eye className="w-3.5 h-3.5" /> View certificate
+                  </button>
+                )}
+              </div>
             </div>
           ))}
         </div>

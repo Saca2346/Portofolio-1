@@ -540,23 +540,32 @@ export const ACTIVITIES: Activity[] = [
   },
   {
     id: 8,
-    title: 'LKTIEN 2026 — National Finalist',
-    organizer: 'Scientific paper competition',
+    title: 'LKTIEN 2026 — 3rd Place, Scientific Paper (KTI)',
+    organizer: 'Formadiksi UM, Universitas Negeri Malang',
     date: 'Aug 2026',
     type: 'Competition',
     status: 'Completed',
-    description: 'Reached the national finalist stage.',
+    description: 'Third place in the scientific paper category (team Kakaen), national paper and essay competition, 21–22 Aug 2026.',
     iconKey: 'badgeCheck',
   },
 ];
 
 // ─── Achievements ───────────────────────────────────────────────────────────
 
-export const ACHIEVEMENTS = [
-  { label: 'Gold Medal, Best Paper', detail: 'IC-SAET 2026, Faculty of Vocational Studies, UM', date: 'Sep 2026' },
-  { label: 'Silver Medal', detail: 'AIoTIE 2026, UiTM Pulau Pinang: Smart ROV', date: 'Sep 2026' },
-  { label: 'University-level Finalist', detail: 'GELASTIK 2026, Universitas Negeri Malang: TUBERIO AI', date: 'Aug 2026' },
-  { label: '1st Winner, Paper', detail: 'ISSIC 2025, Vocaspira Fest, FV UM', date: 'May 2025' },
+export interface Achievement {
+  label: string;
+  detail: string;
+  date: string;
+  number?: string; // certificate / document number, written only
+  proof?: string;  // path to certificate image or PDF under /public, e.g. '/achievements/ic-saet.jpg'. Leave empty until the file exists.
+}
+
+export const ACHIEVEMENTS: Achievement[] = [
+  { label: 'Gold Medal, Best Paper', detail: 'IC-SAET 2026, Faculty of Vocational Studies, UM', date: 'Sep 2026', number: 'No. 23.9.1/IC-SAET/FV-UM/2026', proof: '/achievements/ic-saet-2026.jpg' },
+  { label: 'Silver Medal', detail: 'AIoTIE 2026, UiTM Pulau Pinang: Smart ROV', date: 'Sep 2026', number: 'ID AIOTIE2026-199', proof: '/achievements/aiotie-2026.jpg' },
+  { label: '3rd Place, Scientific Paper (KTI)', detail: 'LKTIEN 2026, Formadiksi UM, Universitas Negeri Malang', date: 'Aug 2026', number: 'No. 21.8.5/UN32.18.2/KM/2026', proof: '/achievements/lktien-2026.jpg' },
+  { label: 'University-level Finalist', detail: 'GELASTIK 2026, Universitas Negeri Malang: TUBERIO AI', date: 'Aug 2026', number: 'No. 24.8.511/UN32.18/KM/2026' },
+  { label: '1st Winner, Paper', detail: 'ISSIC 2025, Vocaspira Fest, FV UM', date: 'May 2025', proof: '/achievements/issic-2025.jpg' },
 ];
 
 // ─── Experience ─────────────────────────────────────────────────────────────
