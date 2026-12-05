@@ -513,7 +513,7 @@ export default function App() {
         title="Scholarships, Events & Activities"
         subtitle="Scholarships, programs and training that shaped my growth as an engineer."
       >
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {ACTIVITIES.map((activity) => (
             <ActivityCard
               key={activity.id}
