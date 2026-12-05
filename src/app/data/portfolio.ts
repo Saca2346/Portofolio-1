@@ -453,7 +453,7 @@ export const ACTIVITIES: Activity[] = [
     iconKey: 'checkCircle',
   },
   {
-    id: 7,
+    id: 9,
     title: 'IDCamp',
     organizer: 'Indosat Ooredoo Hutchison / Dicoding',
     date: '2022–2024',
@@ -463,7 +463,7 @@ export const ACTIVITIES: Activity[] = [
     iconKey: 'checkCircle',
   },
   {
-    id: 8,
+    id: 10,
     title: 'Beasiswa PT Bumi Suksesindo (Merdeka Copper Gold)',
     organizer: 'PT Bumi Suksesindo, Banyuwangi',
     date: '2024–ongoing',
