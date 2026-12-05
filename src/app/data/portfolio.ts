@@ -55,6 +55,7 @@ export interface Activity {
   status: ActivityStatus;
   description: string;
   iconKey: string;
+  proof?: string;  // path to certificate image or PDF under /public, e.g. '/achievements/bbm-um-2026.jpg'. Leave empty until the file exists.
 }
 
 export interface Project {

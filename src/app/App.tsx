@@ -515,7 +515,11 @@ export default function App() {
       >
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {ACTIVITIES.map((activity) => (
-            <ActivityCard key={activity.id} activity={activity} />
+            <ActivityCard
+              key={activity.id}
+              activity={activity}
+              onViewProof={(a) => setViewer({ title: a.title, src: a.proof! })}
+            />
           ))}
         </div>
 

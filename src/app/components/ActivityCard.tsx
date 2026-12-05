@@ -1,9 +1,11 @@
 import React from 'react';
+import { Eye } from 'lucide-react';
 import { getIcon, getActivityTypeIcon } from './iconMap';
 import type { Activity } from '../data/portfolio';
 
 interface ActivityCardProps {
   activity: Activity;
+  onViewProof?: (activity: Activity) => void;
 }
 
 const STATUS_COLORS: Record<string, string> = {
@@ -15,7 +17,7 @@ const STATUS_COLORS: Record<string, string> = {
   Pending: 'bg-slate-100 text-slate-600 border-slate-200',
 };
 
-export const ActivityCard: React.FC<ActivityCardProps> = ({ activity }) => {
+export const ActivityCard: React.FC<ActivityCardProps> = ({ activity, onViewProof }) => {
   const typeIconKey = getActivityTypeIcon(activity.type);
   const IconComponent = getIcon(typeIconKey);
   const statusColor = STATUS_COLORS[activity.status] || STATUS_COLORS['Pending'];
@@ -41,6 +43,16 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({ activity }) => {
       <p className="text-sm text-slate-500 mb-5 line-clamp-2 flex-grow">
         {activity.description}
       </p>
+
+      {activity.proof && onViewProof && (
+        <button
+          type="button"
+          onClick={() => onViewProof(activity)}
+          className="self-start inline-flex items-center gap-1.5 text-xs font-medium text-orange-700 hover:text-slate-900 mb-4"
+        >
+          <Eye className="w-3.5 h-3.5" /> View certificate
+        </button>
+      )}
 
       {/* Footer */}
       <div className="flex items-center justify-between mt-auto pt-4 border-t border-slate-100">
