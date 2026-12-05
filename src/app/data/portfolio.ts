@@ -468,6 +468,7 @@ export const ACTIVITIES: Activity[] = [
     status: 'Completed',
     description: 'Scholarship-based coding training delivered through Dicoding.',
     iconKey: 'checkCircle',
+    proof: '/certificates/sertifikat_course_852_1661765_210526153211.pdf', // Financial Literacy 101 (DBS Foundation Coding Camp)
   },
   {
     id: 9,
@@ -508,6 +509,7 @@ export const ACTIVITIES: Activity[] = [
     status: 'Completed',
     description: 'English language learning program supporting technical reading and communication.',
     iconKey: 'languages',
+    proof: '/certificates/SACA SETYA WARDANA.pdf',
   },
   {
     id: 5,
@@ -518,6 +520,7 @@ export const ACTIVITIES: Activity[] = [
     status: 'Completed',
     description: 'English Competency Test with Pre-Advanced level result (score 494). Covers listening, reading, writing, and speaking.',
     iconKey: 'badgeCheck',
+    proof: '/certificates/UKBing2409357057931_copy.pdf',
   },
   {
     id: 6,
@@ -538,6 +541,7 @@ export const ACTIVITIES: Activity[] = [
     status: 'Awardee',
     description: 'Silver medal for the Smart ROV entry.',
     iconKey: 'badgeCheck',
+    proof: '/achievements/aiotie-2026.jpg',
   },
   {
     id: 8,
@@ -548,6 +552,7 @@ export const ACTIVITIES: Activity[] = [
     status: 'Completed',
     description: 'Third place in the scientific paper category (team Kakaen), national paper and essay competition, 21–22 Aug 2026.',
     iconKey: 'badgeCheck',
+    proof: '/achievements/lktien-2026.jpg',
   },
 ];
 
