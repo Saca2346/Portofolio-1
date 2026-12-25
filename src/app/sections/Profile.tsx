@@ -133,7 +133,7 @@ export function Education() {
 
 // ─── 06 Experience ──────────────────────────────────────────────────────────
 
-export function Experience({ onView }: { onView: (title: string, src: string, credit: string, url: string) => void }) {
+export function Experience({ onView }: { onView: (title: string, src: string, credit: string, url?: string) => void }) {
   return (
     <SectionShell tone="tone-saffron" art={<ArmArt />} id="experience" index="06" total="10" title={<>Hands-on <em>experience</em></>}>
       <ol>
@@ -154,15 +154,15 @@ export function Experience({ onView }: { onView: (title: string, src: string, cr
                 ))}
               </ul>
               {e.evidence && (
-                <div className="mt-7 grid grid-cols-2 gap-4 max-w-[480px]">
+                <div className="mt-7 grid grid-cols-2 gap-4 max-w-[560px]">
                   {e.evidence.map((v) => (
-                    <figure key={v.src}>
-                      <button type="button" onClick={() => onView(v.title, v.src, v.credit, v.url)} aria-label={`View post: ${v.title}`} className="group block w-full border border-ink overflow-hidden">
-                        <img src={v.src} alt={v.title} loading="lazy" className="w-full aspect-[4/5] object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                    <figure key={v.src} className={v.wide ? 'col-span-2' : undefined}>
+                      <button type="button" onClick={() => onView(v.title, v.src, v.credit, v.url)} aria-label={`Enlarge photo: ${v.title}`} className="group block w-full border border-ink overflow-hidden">
+                        <img src={v.src} alt={v.title} loading="lazy" className={`w-full ${v.wide ? 'aspect-[32/15]' : 'aspect-[4/5]'} object-cover transition-transform duration-500 group-hover:scale-[1.03]`} />
                       </button>
                       <figcaption className="mt-2 text-[13px] leading-snug text-mute">
                         <span className="text-ink">{v.title}</span><br />
-                        <a href={v.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">{v.credit}</a>
+                        {v.url ? <a href={v.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">{v.credit}</a> : v.credit}
                       </figcaption>
                     </figure>
                   ))}

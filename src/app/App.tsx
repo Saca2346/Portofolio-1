@@ -23,7 +23,7 @@ export default function App() {
         <Papers />
         <Focus />
         <Education />
-        <Experience onView={(title, src, note, url) => setProof({ title, src, kicker: 'Public post', note, url })} />
+        <Experience onView={(title, src, note, url) => setProof({ title, src, kicker: url ? 'Public post' : 'Photo', note, url })} />
         <Skills />
         <Activities />
         <Certificates onOpen={setCert} />

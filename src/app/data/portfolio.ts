@@ -701,8 +701,8 @@ export interface ExperienceItem {
   org: string;
   date: string;
   points: string[];
-  /** Public evidence. Always keep the credit and the link to the original post. */
-  evidence?: { src: string; title: string; credit: string; url: string }[];
+  /** Evidence. Keep the credit; add the link when the photo comes from a public post. `wide` = landscape. */
+  evidence?: { src: string; title: string; credit: string; url?: string; wide?: boolean }[];
 }
 
 export const EXPERIENCE: ExperienceItem[] = [
@@ -714,6 +714,9 @@ export const EXPERIENCE: ExperienceItem[] = [
       'Vision work for the NSTC × Mackay Hospital medicine-picking robot under Dr. Hsien-I Lin.',
       'Trained a Faster R-CNN model for steel surface defect detection (NEU-DET, 6 classes).',
       'Trained models on a remote RTX A5000 server and optimized them for a 2 GB VRAM laptop.',
+    ],
+    evidence: [
+      { src: '/evidence/nycu-teep.jpg', title: 'At NYCU, Taiwan, during my TEEP internship', credit: 'Personal photo, 2026', wide: true },
     ],
   },
   {

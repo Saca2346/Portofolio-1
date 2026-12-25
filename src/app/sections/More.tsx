@@ -107,7 +107,7 @@ export function Certificates({ onOpen }: { onOpen: (c: Certificate) => void }) {
 
 // ─── 10 Contact ─────────────────────────────────────────────────────────────
 
-const EMAIL = 'sacabwi777@gmail.com';
+const EMAIL = 'saca.setya.2409357@students.um.ac.id';
 
 const Field = ({ label, children }: { label: string; children: React.ReactNode }) => (
   <label className="block">
@@ -128,7 +128,7 @@ export function Contact() {
         </p>
         <a
           href={`mailto:${EMAIL}`}
-          className="group mt-8 inline-flex items-center gap-4 font-display text-[clamp(1.6rem,3.4vw,2.6rem)] leading-none border-b-2 border-ink pb-2 hover:text-signal-deep hover:border-signal transition-colors break-all"
+          className="group mt-8 inline-flex items-center gap-4 font-display text-[clamp(1.25rem,3.1vw,2.3rem)] leading-none border-b-2 border-ink pb-2 hover:text-signal-deep hover:border-signal transition-colors break-all"
         >
           {EMAIL}
           <Arrow className="w-7 h-7 shrink-0 group-hover:translate-x-1.5 transition-transform" />
