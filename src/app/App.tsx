@@ -9,7 +9,7 @@ import { Activities, Certificates, Contact, Footer } from './sections/More';
 
 export default function App() {
   const [cert, setCert] = useState<Certificate | null>(null);
-  const [proof, setProof] = useState<{ title: string; src: string } | null>(null);
+  const [proof, setProof] = useState<{ title: string; src: string; kicker?: string; note?: string; url?: string } | null>(null);
 
   return (
     <div className="grain min-h-screen bg-paper text-ink font-sans overflow-x-clip">
@@ -19,11 +19,11 @@ export default function App() {
         <Marquee />
         <Stats />
         <Achievements onView={(title, src) => setProof({ title, src })} />
-        <Projects />
+        <Projects onView={(title, src) => setProof({ title, src, kicker: 'Figure', note: '' })} />
         <Papers />
         <Focus />
         <Education />
-        <Experience />
+        <Experience onView={(title, src, note, url) => setProof({ title, src, kicker: 'Public post', note, url })} />
         <Skills />
         <Activities />
         <Certificates onOpen={setCert} />
@@ -32,8 +32,11 @@ export default function App() {
       <Footer />
 
       {proof && (
-        <Lightbox title={proof.title} src={proof.src} onClose={() => setProof(null)}>
-          <p className="mt-3 text-sm text-mute">View only.</p>
+        <Lightbox title={proof.title} kicker={proof.kicker} src={proof.src} onClose={() => setProof(null)}>
+          {proof.note !== '' && <p className="mt-3 text-sm text-mute">{proof.note ?? 'View only.'}</p>}
+          {proof.url && (
+            <a href={proof.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-[15px] underline underline-offset-4 hover:text-signal-deep">Open the original post</a>
+          )}
         </Lightbox>
       )}
 

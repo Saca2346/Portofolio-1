@@ -49,7 +49,7 @@ export const Lightbox = ({
       aria-label={title}
     >
       <div
-        className="relative bg-paper border border-ink max-w-4xl w-full max-h-[94vh] overflow-y-auto shadow-[10px_10px_0_0_rgba(22,21,15,.9)]"
+        className="relative bg-paper border border-ink max-w-4xl w-full max-h-[94vh] overflow-y-auto shadow-[10px_10px_0_0_rgba(58,15,11,.9)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-4 px-5 py-3 border-b border-ink bg-paper sticky top-0 z-10">

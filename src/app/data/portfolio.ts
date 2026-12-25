@@ -58,12 +58,25 @@ export interface Activity {
 }
 
 export interface Project {
+  /** Name of the project. */
+  name: string;
+  /** What it does or achieved, in one line. Shown as the headline. */
   title: string;
   tag: string;
+  /** Written as it is: prototype, design, competition result, ongoing research. */
   status: string;
   description: string;
   stack: string[];
-  iconKey: string;
+  /** true = full case study, false = compact card. Keep three to four case studies. */
+  featured?: boolean;
+  role?: string;
+  objective?: string;
+  results?: string[];
+  /** What is not proven yet, or what went wrong. */
+  open?: string;
+  /** Signal path from input to output, drawn as an icon row. Icon names are listed in Work.tsx. */
+  chain?: { icon: string; label: string; part: string }[];
+  images?: { src: string; alt: string; caption: string; bg?: string }[];
 }
 
 export interface TrainingItem {
@@ -248,6 +261,20 @@ export const CERTIFICATES: Certificate[] = [
     pdfUrl: '/certificates/SACA SETYA WARDANA.pdf',
     iconKey: 'languages',
   },
+
+  // ── Industry training ────────────────────────────────────────────────────
+  {
+    id: 15,
+    title: 'LG ES CAC EDUCARE: LATS Software Training',
+    issuer: 'LG HVAC Academy, PT LG Electronics Indonesia',
+    date: '11–12 Mei 2026',
+    category: 'HVAC',
+    status: 'Verified',
+    credentialId: 'LGEEC2026050068',
+    description: 'Two-day industry training on LATS, the LG software for selecting and sizing commercial air-conditioning systems, held at Universitas Negeri Malang.',
+    pdfUrl: '/certificates/lg-hvac-educare-2026.jpg',
+    iconKey: 'settings',
+  },
 ];
 
 // ─── Certificate Filters ────────────────────────────────────────────────────
@@ -258,6 +285,7 @@ export const CERT_FILTERS = [
   'Web Development',
   'AI',
   'Cybersecurity',
+  'HVAC',
   'Language',
   'Finance',
 ] as const;
@@ -267,60 +295,162 @@ export const CERT_FILTERS = [
 
 export const PROJECTS: Project[] = [
   {
-    title: 'Smart Monitoring Electrical',
-    tag: 'Electrical Monitoring',
-    status: 'Design & dashboard',
-    description: 'Load monitor that warns of overload and cuts the load before the MCB trips, with a responsive dashboard.',
-    stack: ['ESP32', 'Current sensor', 'Relay', 'Web dashboard'],
-    iconKey: 'cpu',
+    name: 'Spaghetti Guard',
+    chain: [
+      { icon: 'Camera', label: 'See', part: 'USB camera, 1 frame/s' },
+      { icon: 'BrainCircuit', label: 'Classify', part: 'INT8 MobileNetV2' },
+      { icon: 'ListChecks', label: 'Vote', part: 'K frames in a row' },
+      { icon: 'Cpu', label: 'Decide', part: 'ESP32-S3 board' },
+      { icon: 'Power', label: 'Cut power', part: 'two relays' },
+    ],
+    title: 'Cuts the heaters when a 3D print turns into spaghetti',
+    tag: 'Edge AI and safety interlock',
+    status: 'Simulation and hardware design, not bench-tested',
+    featured: true,
+    description: 'A camera watches an Ender 3 Pro. A small neural network flags a failed print, and a separate relay board removes power from the bed and hotend heaters.',
+    role: 'Individual research project: model, circuit, PCB, enclosure and test method.',
+    objective: 'Stop a detached print from feeding filament for hours next to a 24 V heated bed, without adding a new way for the heaters to stay on.',
+    results: [
+      'The INT8 model averages 92.9% accuracy over three training runs on 2,000 synthetic test images, with no measurable loss from quantization.',
+      'Interlock is de-energize-to-trip: a power loss, a watchdog reset or an open E-stop loop switches the heat off.',
+      '120 × 90 mm interface board routed in KiCad with zero DRC errors; enclosure parts fit a 220 mm print bed.',
+    ],
+    open: 'All tests use synthetic images. In simulated video, a five-frame vote still stopped healthy prints about 2.4 times per hour, so the stopping rule has to improve before bench tests.',
+    stack: ['MobileNetV2 INT8', 'ESP32-S3', 'Orange Pi 5 Pro', 'KiCad', 'Parametric CAD', 'INA219'],
+    images: [
+      { src: '/projects/spaghetti-enclosure-warm.jpg', alt: 'Exploded view of the Spaghetti Guard enclosure with the interface board and Orange Pi', caption: 'Enclosure, exploded view', bg: '#f8dca9' },
+      { src: '/projects/spaghetti-pcb.jpg', alt: 'Top side of the SGIB rev C interface board', caption: 'Interface board, rev C' },
+      { src: '/projects/spaghetti-drawing.jpg', alt: 'First-angle orthographic drawing of the enclosure base', caption: 'Enclosure base, first-angle drawing' },
+    ],
   },
   {
-    title: 'Power Monitor INA219',
-    tag: 'Instrumentation',
-    status: 'Prototype',
-    description: 'Real-time voltage, current and power measurement with an INA219, shown on an I2C LCD and a Firebase dashboard.',
-    stack: ['ESP32', 'INA219', 'I2C LCD', 'Firebase'],
-    iconKey: 'sensor',
+    name: 'Flame-Suppression Turret',
+    chain: [
+      { icon: 'Flame', label: 'Sense', part: 'KY-026 flame sensor' },
+      { icon: 'Cpu', label: 'Decide', part: 'ESP32' },
+      { icon: 'Crosshair', label: 'Aim', part: 'two MG995 servos' },
+      { icon: 'ToggleRight', label: 'Switch', part: 'IRLZ44N MOSFET' },
+      { icon: 'Droplets', label: 'Spray', part: '5 V pump' },
+    ],
+    title: 'Aims a water jet at a flame with two servos and one ESP32',
+    tag: 'Embedded hardware and PCB',
+    status: 'Circuit, PCB and enclosure designed',
+    featured: true,
+    description: 'A flame sensor triggers the controller, two servos aim the nozzle, and a logic-level MOSFET switches the pump. The OLED and buzzer report the state.',
+    role: 'Circuit design, component selection, PCB layout in EasyEDA and enclosure in Fusion.',
+    objective: 'Put sensing, aiming, pumping and alarm on one single-sided board.',
+    results: [
+      'Everything on a single copper layer, about 103 × 54 mm, with wide traces for the pump and servo current.',
+      'IRLZ44N low-side switch with a 1N5819 flyback diode, so the 5 V pump cannot kick back into the ESP32 supply.',
+      'Lid pockets hold the KY-026 flame sensor, the 0.96" OLED and the buzzer flush with the case; two MG995 servos plug into the board.',
+    ],
+    open: 'Detection range and time to put out a flame are not measured yet.',
+    stack: ['ESP32 DevKit V1', 'KY-026', 'IRLZ44N', 'MG995 ×2', 'EasyEDA', 'Fusion'],
+    images: [
+      { src: '/projects/flame-case-warm.jpg', alt: 'Fusion model of the turret enclosure with flame sensor, OLED and buzzer set into the lid', caption: 'Enclosure with sensor, OLED and buzzer in the lid', bg: '#fba687' },
+      { src: '/projects/flame-pcb.jpg', alt: 'Single-layer PCB layout of the flame-suppression turret in EasyEDA', caption: 'Single-layer PCB layout', bg: '#000' },
+      { src: '/projects/flame-schematic.jpg', alt: 'Schematic with ESP32, flame sensor, servos, pump driver, OLED and buzzer', caption: 'Schematic' },
+    ],
   },
   {
-    title: 'Smart ROV',
-    tag: 'Water Robotics',
-    status: 'Silver medal, AIoTIE 2026',
-    description: 'Autonomous water-monitoring robot. The paper was submitted as an extended abstract.',
-    stack: ['Robotics', 'IoT', 'Water-quality sensing'],
-    iconKey: 'cpu',
+    name: 'Smart ROV',
+    chain: [
+      { icon: 'Camera', label: 'See', part: 'camera and YOLO' },
+      { icon: 'Waves', label: 'Measure', part: 'pH, turbidity, TDS' },
+      { icon: 'Cpu', label: 'Compute', part: 'Raspberry Pi' },
+      { icon: 'Fan', label: 'Steer', part: 'Pixhawk, six thrusters' },
+      { icon: 'LayoutDashboard', label: 'Report', part: 'one dashboard' },
+    ],
+    title: 'Inspects a dam wall for cracks and samples the water in one dive',
+    tag: 'Underwater robotics',
+    status: 'Silver Medal, AIoTIE 2026',
+    featured: true,
+    description: 'A tethered, remotely operated vehicle with a YOLO crack-detection camera and pH, turbidity, temperature and TDS sensors, reporting to one dashboard.',
+    role: 'Team leader of six, first and corresponding author.',
+    objective: 'Replace confined-space entry and separate water sampling in reservoirs with a single, low-cost deployment.',
+    results: [
+      '35 × 35 × 20 cm open frame with six T200-class thrusters, 8.5 kg estimated mass, front gripper and camera.',
+      'Raspberry Pi talks to a Pixhawk over MAVLink; the tether carries video to the surface station.',
+      'Leak detection disconnects the battery to limit short circuits under water.',
+    ],
+    open: 'Presented as a product design. No field-trial data from a reservoir yet.',
+    stack: ['Raspberry Pi', 'Pixhawk', 'ESP32', 'YOLO', 'Random Forest', 'Firebase'],
+    images: [
+      { src: '/projects/rov-cad-warm.jpg', alt: 'CAD model of the Smart ROV with thrusters, camera dome and gripper', caption: 'CAD model', bg: '#e7d1b4' },
+      { src: '/projects/rov-pcb.jpg', alt: 'Render of the Smart ROV control board with an ESP32', caption: 'Control board' },
+      { src: '/projects/rov-architecture.jpg', alt: 'Smart ROV system architecture from sensors to cloud dashboard', caption: 'System architecture' },
+    ],
   },
   {
-    title: 'TUBERIO AI',
+    name: 'UGV Sprayer',
+    chain: [
+      { icon: 'Camera', label: 'Look', part: 'pan-tilt camera' },
+      { icon: 'Cpu', label: 'Plan', part: 'Raspberry Pi 5' },
+      { icon: 'Route', label: 'Track', part: 'LQR path control' },
+      { icon: 'Truck', label: 'Drive', part: 'four-wheel rover' },
+      { icon: 'Droplets', label: 'Spray', part: 'pump, two sprayers' },
+    ],
+    title: 'Turns an open-source rover into a sprayer for mustard greens',
+    tag: 'Agricultural robotics',
+    status: 'Design and grant proposal, no confirmed prototype',
+    featured: true,
+    description: 'A four-wheel rover carries a tank, a pump and two rear sprayers, with a pan-tilt camera at the front.',
+    role: 'Fusion assembly and mechanism write-up: tank, sprayer mounts and camera on top of the existing rover.',
+    objective: 'Spray mustard greens before harvest with a mobile robot.',
+    results: [
+      'Overall size 681 × 667 × 584 mm, documented in a two-sheet drawing with a parts list.',
+      'Two sprayer mounts work together at the rear, fed by an on-board tank and pump.',
+      'Control concept uses a Raspberry Pi 5, an ESP32 and an LQR path controller.',
+    ],
+    open: 'The rover chassis is UGV DDSM 03, an open-source project by others. Spray coverage and path tracking have not been tested.',
+    stack: ['Fusion', 'Raspberry Pi 5', 'ESP32', 'LQR'],
+    images: [
+      { src: '/projects/ugv-sprayer-warm.jpg', alt: 'Render of the UGV sprayer with two rear sprayers and a pan-tilt camera on an open-source rover chassis', caption: 'Sprayer assembly on the open-source chassis', bg: '#eebc67' },
+      { src: '/projects/ugv-drawing.jpg', alt: 'Top, front and side views of the UGV sprayer with overall dimensions in millimetres', caption: 'Orthographic views, dimensions in mm' },
+    ],
+  },
+  {
+    name: 'Sumo Arunika',
+    title: 'Sumo robot chassis with a sloped blade and clamped motors',
+    tag: 'Mechanical design',
+    status: '3D design, August 2026',
+    description: 'Chassis for the Arunika division at Robotic Vokasi. Six parts in Fusion: base, front blade, two motor clamps, electronics deck and cover.',
+    stack: ['Fusion', '3D printing'],
+    images: [{ src: '/projects/sumo-arunika-warm.jpg', alt: 'Front and rear views of the Sumo Arunika chassis', caption: 'Front blade and rear motor clamps', bg: '#f3c9a4' }],
+  },
+  {
+    name: 'TUBERIO AI',
+    title: 'Screens for tuberculosis from the sound of a cough',
     tag: 'Health AI',
-    status: 'GELASTIK 2026 finalist · LKTIEN 2026 3rd place',
-    description: 'Cough-sound tuberculosis screening: recording-quality gate (SNR, VAD, clipping), Wav2Vec 2.0 embeddings, risk stratification and an Android app.',
-    stack: ['Wav2Vec 2.0', 'Python', 'Android'],
-    iconKey: 'brain',
+    status: 'Concept and app design · 3rd place, LKTIEN 2026',
+    description: 'Design of an Android screening app: a recording-quality gate, Wav2Vec 2.0 features and a risk score with advice. Team of three. The concept has not been validated clinically.',
+    stack: ['Wav2Vec 2.0', 'Android', 'Cloud API'],
+    images: [{ src: '/projects/tuberio-app.jpg', alt: 'Three TUBERIO AI app screens: dashboard, cough recording and screening history', caption: 'App screens', bg: '#000' }],
   },
   {
-    title: 'E-Commerce Sales Potential Prediction',
-    tag: 'Machine Learning',
-    status: 'Gold Medal Best Paper, IC-SAET 2026',
-    description: 'Co-authored paper comparing Decision Tree, Random Forest and SVM; the tuned SVM reached 95.6% mean accuracy (10-fold CV).',
-    stack: ['scikit-learn', 'GridSearchCV', 'Python'],
-    iconKey: 'chart',
+    name: 'E-Commerce Sales Prediction',
+    title: 'Sorts products by sales potential with 95.6% accuracy',
+    tag: 'Machine learning',
+    status: 'Gold Medal, Best Paper, IC-SAET 2026',
+    description: 'Co-authored study comparing Decision Tree, Random Forest and SVM. The tuned SVM reached 95.6% mean accuracy in 10-fold cross-validation.',
+    stack: ['Python', 'scikit-learn', 'GridSearchCV'],
+    images: [{ src: '/projects/ecommerce-svm.jpg', alt: 'Confusion matrix of the tuned SVM in scenario 3', caption: 'Tuned SVM, scenario 3' }],
   },
   {
-    title: 'PLC-Controlled Conveyor Packaging System',
-    tag: 'Industrial Automation',
+    name: 'Conveyor Packaging Line',
+    title: 'Runs a conveyor packaging sequence in ladder logic',
+    tag: 'Industrial automation',
     status: 'Siemens TIA Portal',
     description: 'Ladder logic for an automated conveyor packaging sequence with sensor inputs and actuator outputs.',
     stack: ['Siemens PLC', 'TIA Portal', 'Ladder logic'],
-    iconKey: 'settings',
   },
   {
-    title: 'Hospital Medicine-Picking Robot (NYCU)',
-    tag: 'Computer Vision',
+    name: 'Hospital Medicine-Picking Robot',
+    title: 'Vision for a hospital medicine-picking robot',
+    tag: 'Computer vision, NYCU',
     status: 'TEEP research, ongoing',
     description: 'Vision division of an NSTC × Mackay Hospital robot project during my TEEP at NYCU. Technical details are withheld until my supervisor approves publication.',
     stack: ['Computer vision', 'Edge AI', 'ROS 2'],
-    iconKey: 'brain',
   },
 ];
 
@@ -411,7 +541,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: 'SolidWorks', iconKey: 'solidworks' },
       { name: 'Fusion 360', iconKey: 'cad' },
       { name: '3D Printing', iconKey: '3dprint' },
-      { name: 'PCB Basics', iconKey: 'pcb' },
+      { name: 'KiCad', iconKey: 'pcb' },
+      { name: 'EasyEDA', iconKey: 'pcb' },
     ],
   },
 ];
@@ -419,6 +550,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
 // ─── Training Timeline ──────────────────────────────────────────────────────
 
 export const TRAINING_TIMELINE: TrainingItem[] = [
+  {
+    title: 'LG HVAC Academy',
+    description: 'LATS software training for commercial air-conditioning design, May 2026.',
+  },
   {
     title: 'Dicoding Learning Paths',
     description: 'Comprehensive technical programming coursework covering JavaScript, Web, AI, and data visualization.',
@@ -448,16 +583,6 @@ export const TRAINING_TIMELINE: TrainingItem[] = [
 // ─── Activities (Scholarships, Events, Programs) ────────────────────────────
 
 export const ACTIVITIES: Activity[] = [
-  {
-    id: 1,
-    title: 'Robotics Vocational Program',
-    organizer: 'Universitas Negeri Malang',
-    date: '2024–ongoing',
-    type: 'Program',
-    status: 'Ongoing',
-    description: 'Robotics and embedded systems learning program focused on practical engineering skills.',
-    iconKey: 'bookOpen',
-  },
   {
     id: 2,
     title: 'DBS Foundation Coding Camp',
@@ -570,7 +695,16 @@ export const ACHIEVEMENTS: Achievement[] = [
 
 // ─── Experience ─────────────────────────────────────────────────────────────
 
-export const EXPERIENCE = [
+export interface ExperienceItem {
+  role: string;
+  org: string;
+  date: string;
+  points: string[];
+  /** Public evidence. Always keep the credit and the link to the original post. */
+  evidence?: { src: string; title: string; credit: string; url: string }[];
+}
+
+export const EXPERIENCE: ExperienceItem[] = [
   {
     role: 'Short-Term Research Student (TEEP)',
     org: 'NYCU, Hucenrotia Lab, Hsinchu, Taiwan',
@@ -579,6 +713,19 @@ export const EXPERIENCE = [
       'Vision work for the NSTC × Mackay Hospital medicine-picking robot under Dr. Hsien-I Lin.',
       'Trained a Faster R-CNN model for steel surface defect detection (NEU-DET, 6 classes).',
       'Trained models on a remote RTX A5000 server and optimized them for a 2 GB VRAM laptop.',
+    ],
+  },
+  {
+    role: 'Staff, Research & Development (Arunika)',
+    org: 'Robotic Vokasi, Universitas Negeri Malang',
+    date: '2025/2026 term',
+    points: [
+      'Member of the mechanical subdivision in the research and development division of the vocational robotics team.',
+      'Represented the team at LKTIEN 2026 with two division colleagues and took 3rd place in the scientific paper category.',
+    ],
+    evidence: [
+      { src: '/evidence/robotic-vokasi-arunika.jpg', title: 'Arunika mechanical subdivision, 2025/2026', credit: 'Robotic Vokasi UM, Instagram, 2 Sep 2026', url: 'https://www.instagram.com/p/DcyOuRWD0CU/' },
+      { src: '/evidence/robotic-vokasi-lktien.jpg', title: '3rd place, LKTIEN 2026', credit: 'Robotic Vokasi UM, Instagram, 23 Aug 2026', url: 'https://www.instagram.com/p/DcX9j9xvPVG/' },
     ],
   },
   {
@@ -613,7 +760,6 @@ export const PUBLICATIONS: Publication[] = [
     year: '2026',
     kind: 'Journal article',
     note: 'Gold Medal Best Paper, IC-SAET 2026',
-    url: 'https://doi.org/10.56705/ijodas.v6i2.300',
   },
   {
     title: 'Smart ROV With AIoT and YOLO for Crack Monitoring and Reservoir Water Quality Analysis',

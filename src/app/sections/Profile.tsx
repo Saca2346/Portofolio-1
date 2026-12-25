@@ -1,6 +1,7 @@
 import React from 'react';
 import { EDUCATION, EXPERIENCE, FOCUS, SKILL_GROUPS } from '../data/portfolio';
 import { Mono, Reveal, SectionShell } from '../components/Bits';
+import { ArmArt, ChipArt, GaugeArt, LoopDemo, ScopeArt } from '../components/Art';
 import { SkillChip } from '../components/SkillChip';
 import { useInView } from '../lib/hooks';
 
@@ -20,7 +21,7 @@ const Open = () => (
 
 export function Focus() {
   return (
-    <SectionShell id="focus" index="04" total="10" title={<>Maintenance <em>focus</em></>} intro={FOCUS.intro}>
+    <SectionShell tone="tone-terra" art={<GaugeArt />} id="focus" index="04" total="10" title={<>Maintenance <em>focus</em></>} intro={FOCUS.intro}>
       <div className="grid md:grid-cols-2 border border-ink">
         <Reveal className="bg-ink text-paper p-7 md:p-9">
           <Mono className="text-signal-glow">In hand</Mono>
@@ -39,6 +40,7 @@ export function Focus() {
           </ul>
         </Reveal>
       </div>
+      <LoopDemo />
     </SectionShell>
   );
 }
@@ -64,16 +66,16 @@ const GpaChart = () => {
       >
         {grid.map((g) => (
           <g key={g}>
-            <line x1={L} x2={W - R} y1={y(g)} y2={y(g)} stroke="#cdc7b6" strokeWidth="1" strokeDasharray={g === lo ? undefined : '2 4'} />
-            <text x={L - 8} y={y(g) + 3.5} textAnchor="end" fontSize="11" className="font-mono" fill="#6b6759">{g.toFixed(1)}</text>
+            <line x1={L} x2={W - R} y1={y(g)} y2={y(g)} stroke="var(--color-rule)" strokeWidth="1" strokeDasharray={g === lo ? undefined : '2 4'} />
+            <text x={L - 8} y={y(g) + 3.5} textAnchor="end" fontSize="11" className="font-mono" fill="var(--color-mute)">{g.toFixed(1)}</text>
           </g>
         ))}
-        <path d={d} pathLength={1} fill="none" stroke="#16150f" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" className="draw-path" />
+        <path d={d} pathLength={1} fill="none" stroke="var(--color-ink)" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" className="draw-path" />
         {data.map((s, i) => (
           <g key={s.label} className="pop-dot" style={{ transitionDelay: `${0.35 + i * 0.28}s` }}>
-            <circle cx={x(i)} cy={y(s.ip)} r="5.5" fill={i === data.length - 1 ? '#d9480f' : '#f1ede4'} stroke="#16150f" strokeWidth="2" />
-            <text x={x(i)} y={y(s.ip) - 14} textAnchor="middle" fontSize="13.5" fontWeight="500" className="font-mono" fill="#16150f">{s.ip.toFixed(2)}</text>
-            <text x={x(i)} y={H - 12} textAnchor="middle" fontSize="12" className="font-mono" fill="#6b6759">{s.label}</text>
+            <circle cx={x(i)} cy={y(s.ip)} r="5.5" fill={i === data.length - 1 ? 'var(--color-signal)' : 'var(--color-paper)'} stroke="var(--color-ink)" strokeWidth="2" />
+            <text x={x(i)} y={y(s.ip) - 14} textAnchor="middle" fontSize="13.5" fontWeight="500" className="font-mono" fill="var(--color-ink)">{s.ip.toFixed(2)}</text>
+            <text x={x(i)} y={H - 12} textAnchor="middle" fontSize="12" className="font-mono" fill="var(--color-mute)">{s.label}</text>
           </g>
         ))}
       </svg>
@@ -83,7 +85,7 @@ const GpaChart = () => {
 
 export function Education() {
   return (
-    <SectionShell id="education" index="05" total="10" title={<>Education &amp; <em>coursework</em></>}>
+    <SectionShell art={<ScopeArt />} id="education" index="05" total="10" title={<>Education &amp; <em>coursework</em></>}>
       <div className="grid xl:grid-cols-[1.05fr_1fr] gap-12 xl:gap-14">
         <Reveal>
           <Mono className="text-signal-deep">{EDUCATION.period}</Mono>
@@ -131,9 +133,9 @@ export function Education() {
 
 // ─── 06 Experience ──────────────────────────────────────────────────────────
 
-export function Experience() {
+export function Experience({ onView }: { onView: (title: string, src: string, credit: string, url: string) => void }) {
   return (
-    <SectionShell id="experience" index="06" total="10" title={<>Hands-on <em>experience</em></>}>
+    <SectionShell tone="tone-saffron" art={<ArmArt />} id="experience" index="06" total="10" title={<>Hands-on <em>experience</em></>}>
       <ol>
         {EXPERIENCE.map((e, i) => (
           <Reveal as="li" key={e.role} delay={i * 80} className="grid md:grid-cols-[190px_1fr] gap-x-10 gap-y-3 pb-12 last:pb-0">
@@ -151,6 +153,21 @@ export function Experience() {
                   </li>
                 ))}
               </ul>
+              {e.evidence && (
+                <div className="mt-7 grid grid-cols-2 gap-4 max-w-[480px]">
+                  {e.evidence.map((v) => (
+                    <figure key={v.src}>
+                      <button type="button" onClick={() => onView(v.title, v.src, v.credit, v.url)} aria-label={`View post: ${v.title}`} className="group block w-full border border-ink overflow-hidden">
+                        <img src={v.src} alt={v.title} loading="lazy" className="w-full aspect-[4/5] object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                      </button>
+                      <figcaption className="mt-2 text-[13px] leading-snug text-mute">
+                        <span className="text-ink">{v.title}</span><br />
+                        <a href={v.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">{v.credit}</a>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
             </div>
           </Reveal>
         ))}
@@ -163,7 +180,7 @@ export function Experience() {
 
 export function Skills() {
   return (
-    <SectionShell id="skills" index="07" total="10" title={<>Skills &amp; <em>tools</em></>} intro="Hover an asterisk for how deep I take that tool.">
+    <SectionShell art={<ChipArt />} id="skills" index="07" total="10" title={<>Skills &amp; <em>tools</em></>} intro="Hover or tap an asterisk for how deep I take that tool.">
       <div className="grid sm:grid-cols-2 gap-x-12 gap-y-12">
         {SKILL_GROUPS.map((g, gi) => (
           <Reveal key={g.title} delay={(gi % 2) * 80}>

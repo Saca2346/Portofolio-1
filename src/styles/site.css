@@ -1,22 +1,31 @@
-/* Editorial-technical design system: paper, ink, one safety-orange signal. */
+/* Editorial-technical design system: cream, maroon, terracotta, saffron and peach. */
 @theme {
-  --color-paper: #f1ede4;
-  --color-paper-2: #e7e2d5;
-  --color-ink: #16150f;
-  --color-ink-2: #45433a;
-  --color-mute: #6b6759;
-  --color-rule: #cdc7b6;
-  --color-signal: #d9480f;
-  --color-signal-deep: #b23a08;
-  --color-signal-glow: #ff8a55;
+  --color-paper: #fdf1dc;
+  --color-paper-2: #fae2bb;
+  --color-ink: #3a0f0b;
+  --color-ink-2: #5c2a20;
+  --color-mute: #7d4a3c;
+  --color-rule: #e9cb9c;
+  --color-signal: #c23b12;
+  --color-signal-deep: #b0340f;
+  --color-signal-glow: #f6b13d;
+  --color-on-signal: #fdf1dc;
   --font-display: 'Instrument Serif', 'Times New Roman', serif;
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 }
 
+/* Colour blocks. A tone rebinds the tokens, so every utility inside a section follows it.
+   Text pairs are at least 4.5:1 on their own background. */
+.tone-terra  { --color-paper: #b5350f; --color-paper-2: #c9481f; --color-ink: #fdf1dc; --color-ink-2: #fdebd0; --color-mute: #fde0bd; --color-rule: #d9714c; --color-signal: #f6b13d; --color-signal-deep: #ffe09a; --color-signal-glow: #a82f0c; --color-on-signal: #3a0f0b; }
+.tone-saffron{ --color-paper: #f6b13d; --color-paper-2: #fbc566; --color-ink: #3a0f0b; --color-ink-2: #4f1c12; --color-mute: #64271a; --color-rule: #d88f1e; --color-signal: #b5350f; --color-signal-deep: #8f2407; --color-signal-glow: #f6b13d; --color-on-signal: #fdf1dc; }
+.tone-peach  { --color-paper: #f8cda8; --color-paper-2: #fbdcc0; --color-ink: #3a0f0b; --color-ink-2: #532318; --color-mute: #6e3626; --color-rule: #e2a878; --color-signal: #b5350f; --color-signal-deep: #9c2b0a; --color-signal-glow: #f6b13d; --color-on-signal: #fdf1dc; }
+.tone-maroon { --color-paper: #3a0f0b; --color-paper-2: #4f1c12; --color-ink: #fdf1dc; --color-ink-2: #f8dcb8; --color-mute: #eebf96; --color-rule: #6d3a31; --color-signal: #f6b13d; --color-signal-deep: #f6b13d; --color-signal-glow: #f6b13d; --color-on-signal: #3a0f0b; }
+.tone-cream  { --color-paper: #fdf1dc; --color-paper-2: #fae2bb; --color-ink: #3a0f0b; --color-ink-2: #5c2a20; --color-mute: #7d4a3c; --color-rule: #e9cb9c; --color-signal: #c23b12; --color-signal-deep: #b0340f; --color-signal-glow: #f6b13d; --color-on-signal: #fdf1dc; }
+
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
-::selection { background: var(--color-signal); color: var(--color-paper); }
+::selection { background: var(--color-signal); color: var(--color-on-signal); }
 :focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }
 
 /* Paper grain, very light, fixed so it never repaints on scroll */
@@ -28,8 +37,8 @@ body { background: var(--color-paper); color: var(--color-ink); font-family: var
 /* Drawing-sheet grid behind the hero */
 .sheet-grid {
   background-image:
-    linear-gradient(to right, rgb(22 21 15 / .06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(22 21 15 / .06) 1px, transparent 1px);
+    linear-gradient(to right, rgb(253 241 220 / .13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(253 241 220 / .13) 1px, transparent 1px);
   background-size: 64px 64px;
   -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
@@ -70,11 +79,38 @@ body { background: var(--color-paper); color: var(--color-ink); font-family: var
 .no-save img { -webkit-user-drag: none; }
 @media print { .no-save { display: none !important; } }
 
+/* Drawing-scale ruler on the top edge of every section */
+.ruler { height: 12px; opacity: .55; background-image: repeating-linear-gradient(to right, var(--color-ink) 0 1px, transparent 1px 80px), repeating-linear-gradient(to right, var(--color-ink) 0 1px, transparent 1px 16px); background-size: 100% 12px, 100% 6px; background-repeat: no-repeat; }
+
+/* Illustrations */
+@keyframes flow { to { stroke-dashoffset: -48; } }
+@keyframes needle { 0%, 100% { transform: rotate(-38deg); } 50% { transform: rotate(52deg); } }
+@keyframes arm { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(0deg); } }
+@keyframes pulse-run { from { stroke-dashoffset: 276; } to { stroke-dashoffset: 0; } }
+@keyframes plug { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(12px); } }
+@keyframes blink { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+.art-flow { animation: flow 2.4s linear infinite; }
+.art-needle { animation: needle 7s cubic-bezier(.5,0,.3,1) infinite; }
+.art-arm { animation: arm 6s ease-in-out infinite; }
+.art-plug { animation: plug 4s ease-in-out infinite; }
+.art-blink { animation: blink 4s ease-in-out infinite; }
+.art-spin { transform-origin: 120px 128px; animation: spin-slow 40s linear infinite; }
+.art-draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s cubic-bezier(.4,.1,.2,1) .3s; }
+.in .art-draw { stroke-dashoffset: 0; }
+.trace-pulse { animation: pulse-run 4.5s linear infinite; }
+
+/* Signal chain: arrow between steps, to the right on wide screens and down on phones */
+.chain li + li::before { content: ''; position: absolute; background: var(--color-signal); left: 39px; top: -10px; width: 2px; height: 20px; }
+@media (min-width: 640px) { .chain li + li::before { left: -14%; top: 47px; width: 28%; height: 2px; } }
+
+.loop-range { accent-color: var(--color-signal); height: 28px; cursor: pointer; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .hero-line, .hero-fade { animation: none; }
-  .marquee-track, .spin-slow { animation: none; }
+  .marquee-track, .spin-slow, .art-flow, .art-needle, .art-arm, .art-plug, .art-blink, .art-spin, .trace-pulse { animation: none; }
+  .art-draw { stroke-dashoffset: 0; transition: none; }
   .draw-path { stroke-dashoffset: 0; transition: none; }
   .pop-dot { opacity: 1; transition: none; }
 }

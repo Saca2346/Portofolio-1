@@ -1,20 +1,28 @@
 import React, { useState } from 'react';
 import { ACTIVITIES, CERTIFICATES, CERT_FILTERS, TRAINING_TIMELINE } from '../data/portfolio';
 import type { Certificate } from '../data/portfolio';
+import { PlugArt, RouteArt, SealArt } from '../components/Art';
+import { getIcon } from '../components/iconMap';
 import { Arrow, ArrowUpRight, Mono, Reveal, SectionShell } from '../components/Bits';
 
 // ─── 08 Activities ──────────────────────────────────────────────────────────
+
+const IconBox = ({ k, className = '' }: { k: string; className?: string }) => {
+  const I = getIcon(k);
+  return <span className={`grid place-items-center w-8 h-8 bg-signal text-on-signal ${className}`} aria-hidden><I className="w-[18px] h-[18px]" /></span>;
+};
 
 const LIVE = new Set(['Ongoing', 'Awardee']);
 
 export function Activities() {
   return (
-    <SectionShell id="activities" index="08" total="10" title={<>Scholarships &amp; <em>activities</em></>} intro="Scholarships, programs and training that shaped how I work.">
+    <SectionShell tone="tone-peach" art={<RouteArt />} id="activities" index="08" total="10" title={<>Scholarships &amp; <em>activities</em></>} intro="Scholarships, programs and training that shaped how I work.">
       <ul className="border-t border-ink">
         {ACTIVITIES.map((a, i) => (
           <Reveal as="li" key={a.id} delay={(i % 3) * 50} className="grid md:grid-cols-[150px_1fr_150px] gap-x-8 gap-y-2 py-6 border-b border-rule">
             <Mono className="text-mute pt-1">{a.date}</Mono>
-            <div className="min-w-0">
+            <div className="min-w-0 relative pl-12">
+              <IconBox k={a.iconKey} className="absolute left-0 top-0" />
               <h3 className="text-lg font-medium leading-snug">{a.title}</h3>
               <p className="text-sm text-ink-2 mt-0.5">{a.organizer}</p>
               <p className="text-sm text-mute mt-2.5 max-w-[60ch] leading-relaxed">{a.description}</p>
@@ -51,7 +59,7 @@ export function Certificates({ onOpen }: { onOpen: (c: Certificate) => void }) {
   const [filter, setFilter] = useState<string>('All');
   const list = CERTIFICATES.filter((c) => filter === 'All' || c.category === filter);
   return (
-    <SectionShell id="certificates" index="09" total="10" title={<>Certificates &amp; <em>credentials</em></>} intro="Open a row to preview the certificate or verify it with the issuer.">
+    <SectionShell art={<SealArt />} id="certificates" index="09" total="10" title={<>Certificates &amp; <em>credentials</em></>} intro="Open a row to preview the certificate or verify it with the issuer.">
       <div role="tablist" aria-label="Filter certificates by category" className="flex flex-wrap gap-x-6 gap-y-2 border-b border-ink pb-3">
         {CERT_FILTERS.map((f) => (
           <button
@@ -79,7 +87,8 @@ export function Certificates({ onOpen }: { onOpen: (c: Certificate) => void }) {
               aria-label={`View certificate: ${c.title}`}
             >
               <span className="font-mono text-[11px] text-mute">{c.date}</span>
-              <span className="min-w-0">
+              <span className="min-w-0 block relative pl-12">
+                <IconBox k={c.iconKey} className="absolute left-0 top-0.5" />
                 <span className="block text-[16px] font-medium leading-snug group-hover:underline decoration-signal decoration-2 underline-offset-4">{c.title}</span>
                 <span className="block text-sm text-ink-2 mt-0.5">{c.issuer}</span>
               </span>
@@ -108,11 +117,11 @@ const Field = ({ label, children }: { label: string; children: React.ReactNode }
 );
 
 const inputCls =
-  'mt-1 w-full bg-transparent border-0 border-b border-ink/50 px-0 py-2.5 text-base focus:outline-none focus:border-signal focus:border-b-2 placeholder:text-ink/30 rounded-none';
+  'mt-1 w-full bg-transparent border-0 border-b border-ink/50 px-0 py-2.5 text-base focus:outline-none focus:border-signal focus:border-b-2 placeholder:text-ink/60 rounded-none';
 
 export function Contact() {
   return (
-    <SectionShell id="contact" index="10" total="10" title={<>Let&rsquo;s <em>talk</em></>}>
+    <SectionShell tone="tone-terra" art={<PlugArt />} id="contact" index="10" total="10" title={<>Let&rsquo;s <em>talk</em></>}>
       <Reveal>
         <p className="font-display text-[clamp(2rem,4vw,3.1rem)] leading-[1.08] max-w-[22ch]">
           Looking for an E&amp;I maintenance internship, <em className="text-signal-deep">February to May 2027</em>.
@@ -167,7 +176,7 @@ export function Contact() {
             <Field label="Email"><input name="email" type="email" required placeholder="you@example.com" className={inputCls} /></Field>
             <Field label="Message"><textarea name="message" rows={4} required placeholder="How can we work together?" className={`${inputCls} resize-none`} /></Field>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
-              <button className="group inline-flex items-center gap-3 bg-ink text-paper pl-5 pr-4 py-3 font-mono text-xs uppercase tracking-[0.14em] hover:bg-signal transition-colors">
+              <button className="group inline-flex items-center gap-3 bg-ink text-paper pl-5 pr-4 py-3 font-mono text-xs uppercase tracking-[0.14em] hover:bg-signal hover:text-on-signal transition-colors">
                 Send via email <Arrow className="group-hover:translate-x-1 transition-transform" />
               </button>
               <span className="text-xs text-mute">Opens your email app with the message pre-filled.</span>
@@ -183,20 +192,20 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className="bg-ink text-paper overflow-hidden">
+    <footer className="tone-saffron bg-paper text-ink overflow-hidden">
       <div className="max-w-[1280px] mx-auto px-6 md:px-10 pt-14 md:pt-20">
         <p className="font-display italic text-[clamp(3rem,17vw,15.5rem)] leading-[0.82] tracking-[-0.03em] whitespace-nowrap -mb-[0.06em] select-none">
           Saca Wardana
         </p>
       </div>
-      <div className="border-t border-paper/25 mt-8">
+      <div className="border-t border-ink/30 mt-8">
         <div className="max-w-[1280px] mx-auto px-6 md:px-10 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <Mono className="text-paper/60">© {new Date().getFullYear()} Saca Setya Wardana</Mono>
-          <Mono className="text-paper/60">React · Tailwind · set in Instrument Serif and IBM Plex</Mono>
+          <Mono className="text-mute">© {new Date().getFullYear()} Saca Setya Wardana</Mono>
+          <Mono className="text-mute">React · Tailwind · set in Instrument Serif and IBM Plex</Mono>
           <a
             href="#top"
             onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            className="font-mono text-[11px] uppercase tracking-[0.14em] hover:text-signal-glow transition-colors"
+            className="font-mono text-[11px] uppercase tracking-[0.14em] hover:text-signal-deep transition-colors"
           >
             Back to top ↑
           </a>

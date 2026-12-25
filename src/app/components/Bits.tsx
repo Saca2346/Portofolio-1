@@ -28,11 +28,12 @@ export const Mono = ({ children, className = '' }: { children: React.ReactNode; 
 );
 
 export const SectionShell = ({
-  id, index, total, title, intro, children,
+  id, index, total, title, intro, art, tone = '', children,
 }: {
-  id: string; index: string; total: string; title: React.ReactNode; intro?: string; children: React.ReactNode;
+  tone?: '' | 'tone-terra' | 'tone-saffron' | 'tone-peach'; id: string; index: string; total: string; title: React.ReactNode; intro?: string; art?: React.ReactNode; children: React.ReactNode;
 }) => (
-  <section id={id} className="scroll-mt-14 border-t border-ink">
+  <section id={id} className={`scroll-mt-14 bg-paper text-ink ${tone}`}>
+    <div className="ruler" aria-hidden />
     <div className="max-w-[1280px] mx-auto px-6 md:px-10 py-16 md:py-24 grid lg:grid-cols-[290px_1fr] gap-8 lg:gap-16">
       <header className="lg:sticky lg:top-24 self-start">
         <Reveal>
@@ -45,6 +46,7 @@ export const SectionShell = ({
             {title}
           </h2>
           {intro && <p className="mt-5 text-[15px] leading-relaxed text-ink-2 max-w-[30ch]">{intro}</p>}
+          {art && <div className="art mt-8 lg:mt-12 w-40 lg:w-[232px]">{art}</div>}
         </Reveal>
       </header>
       <div className="min-w-0">{children}</div>
