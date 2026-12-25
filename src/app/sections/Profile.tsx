@@ -1,49 +1,9 @@
 import React from 'react';
-import { EDUCATION, EXPERIENCE, FOCUS, SKILL_GROUPS } from '../data/portfolio';
+import { EDUCATION, EXPERIENCE, SKILL_GROUPS } from '../data/portfolio';
 import { Mono, Reveal, SectionShell } from '../components/Bits';
-import { ArmArt, ChipArt, GaugeArt, LoopDemo, ScopeArt } from '../components/Art';
+import { ChipArt, GaugeArt, ScopeArt } from '../components/Art';
 import { SkillChip } from '../components/SkillChip';
 import { useInView } from '../lib/hooks';
-
-// ─── 04 Focus ───────────────────────────────────────────────────────────────
-
-const Tick = () => (
-  <svg viewBox="0 0 20 20" className="w-[18px] h-[18px] shrink-0 mt-[3px]" fill="none" aria-hidden>
-    <rect x="1" y="1" width="18" height="18" stroke="currentColor" strokeWidth="1.3" />
-    <path d="M5 10.5l3.4 3.4L15 6.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" />
-  </svg>
-);
-const Open = () => (
-  <svg viewBox="0 0 20 20" className="w-[18px] h-[18px] shrink-0 mt-[3px]" fill="none" aria-hidden>
-    <rect x="1" y="1" width="18" height="18" stroke="currentColor" strokeWidth="1.3" strokeDasharray="3 2.5" />
-  </svg>
-);
-
-export function Focus() {
-  return (
-    <SectionShell tone="tone-terra" art={<GaugeArt />} id="focus" index="04" total="10" title={<>Maintenance <em>focus</em></>} intro={FOCUS.intro}>
-      <div className="grid md:grid-cols-2 border border-ink">
-        <Reveal className="bg-ink text-paper p-7 md:p-9">
-          <Mono className="text-signal-glow">In hand</Mono>
-          <ul className="mt-6 space-y-4">
-            {FOCUS.have.map((x) => (
-              <li key={x} className="flex gap-3 text-[15px] leading-snug"><Tick />{x}</li>
-            ))}
-          </ul>
-        </Reveal>
-        <Reveal delay={100} className="p-7 md:p-9 border-t md:border-t-0 md:border-l border-ink">
-          <Mono className="text-signal-deep">On the study plan</Mono>
-          <ul className="mt-6 space-y-4 text-ink-2">
-            {FOCUS.learning.map((x) => (
-              <li key={x} className="flex gap-3 text-[15px] leading-snug"><Open />{x}</li>
-            ))}
-          </ul>
-        </Reveal>
-      </div>
-      <LoopDemo />
-    </SectionShell>
-  );
-}
 
 // ─── 05 Education ───────────────────────────────────────────────────────────
 
@@ -115,7 +75,7 @@ export function Education() {
         </Reveal>
 
         <Reveal delay={120}>
-          <Mono className="text-mute">Coursework relevant to E&amp;I maintenance</Mono>
+          <Mono className="text-mute">Core coursework</Mono>
           <ul className="mt-5 border-t border-ink">
             {EDUCATION.courses.map((c) => (
               <li key={c.name} className="flex items-baseline gap-3 py-3 border-b border-rule">
@@ -135,7 +95,7 @@ export function Education() {
 
 export function Experience({ onView }: { onView: (title: string, src: string, credit: string, url?: string) => void }) {
   return (
-    <SectionShell tone="tone-saffron" art={<ArmArt />} id="experience" index="06" total="10" title={<>Hands-on <em>experience</em></>}>
+    <SectionShell tone="tone-saffron" art={<GaugeArt />} id="experience" index="06" total="10" title={<>Hands-on <em>experience</em></>}>
       <ol>
         {EXPERIENCE.map((e, i) => (
           <Reveal as="li" key={e.role} delay={i * 80} className="grid md:grid-cols-[190px_1fr] gap-x-10 gap-y-3 pb-12 last:pb-0">

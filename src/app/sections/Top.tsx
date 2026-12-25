@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { ACHIEVEMENTS, EDUCATION, PROJECTS, PUBLICATIONS } from '../data/portfolio';
+import { ACHIEVEMENTS, CURRENT, EDUCATION, PROJECTS, PUBLICATIONS } from '../data/portfolio';
 import { Arrow, Mono } from '../components/Bits';
 import { HeroTraces, UnitMarks } from '../components/Art';
 import { useActiveSection, useCountUp, useScrollProgress } from '../lib/hooks';
 
 export const NAV_LINKS = [
   { label: 'Awards', id: 'achievements' },
+  { label: 'Research', id: 'current' },
   { label: 'Projects', id: 'projects' },
   { label: 'Papers', id: 'papers' },
-  { label: 'Focus', id: 'focus' },
   { label: 'Education', id: 'education' },
   { label: 'Experience', id: 'experience' },
   { label: 'Skills', id: 'skills' },
@@ -143,7 +143,7 @@ const SPECS = [
   { k: 'Program', v: 'D4 Electronic Systems Engineering Technology' },
   { k: 'Institution', v: 'Universitas Negeri Malang' },
   { k: 'Cumulative GPA', v: '3.82 / 4.00' },
-  { k: 'Next', v: 'E&I Maintenance internship, Feb–May 2027' },
+  { k: 'Next', v: 'Engineering internship, from Feb 2027' },
 ];
 
 const Seal = () => (
@@ -152,7 +152,7 @@ const Seal = () => (
     <svg viewBox="0 0 120 120" className="absolute inset-0 spin-slow">
       <defs><path id="seal-circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
       <text className="font-mono" fontSize="10.5" fill="currentColor">
-        <textPath href="#seal-circle" textLength="272" lengthAdjust="spacing">E&amp;I MAINTENANCE · FEB–MAY 2027 · </textPath>
+        <textPath href="#seal-circle" textLength="272" lengthAdjust="spacing">ENGINEERING INTERN · FROM FEB 2027 · </textPath>
       </text>
     </svg>
     <div className="absolute inset-0 flex items-center justify-center">
@@ -174,7 +174,7 @@ export function Hero() {
                 <span className="absolute inset-0 rounded-full bg-signal animate-ping opacity-60" />
                 <span className="relative w-2 h-2 rounded-full bg-signal" />
               </span>
-              <Mono>Open for internship · Feb–May 2027</Mono>
+              <Mono>Open for internship · from Feb 2027</Mono>
             </p>
 
             <h1 className="font-display text-[clamp(4.2rem,11.6vw,9.6rem)] leading-[0.9] tracking-[-0.025em] mt-7">
@@ -188,7 +188,7 @@ export function Hero() {
 
             <div className="hero-fade mt-9 grid md:grid-cols-[1fr_auto] gap-8 items-end max-w-3xl" style={{ ['--d' as any]: '.55s' }}>
               <p className="text-lg md:text-xl leading-relaxed text-ink-2 max-w-xl">
-                Electronics repair, PLC automation, embedded monitoring and computer-vision inspection. From the sensor in the field to a dashboard you can read, with safety first.
+                Computer vision for robots, embedded electronics and PCB design. Now at NYCU, Taiwan, on a robot that picks cardiac stent boxes and on optical inspection of product surfaces.
               </p>
               <div className="flex flex-col items-start gap-3 shrink-0">
                 <a
@@ -279,7 +279,7 @@ export function Stats() {
         <Stat to={3.82} decimals={2} label="Cumulative GPA" note="91 credits, scale 4.00" cls="tone-saffron" art={<UnitMarks kind="line" n={0} values={EDUCATION.semesters.map((s) => s.ip)} />} />
         <Stat to={ACHIEVEMENTS.length} label="Awards" note="2025 – 2026" cls="tone-peach" art={<UnitMarks kind="medals" n={ACHIEVEMENTS.length} />} />
         <Stat to={PUBLICATIONS.length} label="Papers" note="1 journal article" cls="tone-cream" art={<UnitMarks kind="sheets" n={PUBLICATIONS.length} />} />
-        <Stat to={PROJECTS.length} label="Projects" note="prototype to research" cls="tone-terra" art={<UnitMarks kind="blocks" n={PROJECTS.length} />} />
+        <Stat to={PROJECTS.length + CURRENT.length} label="Projects" note="prototype to research" cls="tone-terra" art={<UnitMarks kind="blocks" n={PROJECTS.length + CURRENT.length} />} />
       </div>
     </div>
   );

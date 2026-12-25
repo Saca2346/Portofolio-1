@@ -3,8 +3,8 @@ import type { Certificate } from './data/portfolio';
 import { Lightbox } from './components/Lightbox';
 import { Mono } from './components/Bits';
 import { Hero, Marquee, Nav, Stats } from './sections/Top';
-import { Achievements, Papers, Projects } from './sections/Work';
-import { Education, Experience, Focus, Skills } from './sections/Profile';
+import { Achievements, Current, Papers, Projects } from './sections/Work';
+import { Education, Experience, Skills } from './sections/Profile';
 import { Activities, Certificates, Contact, Footer } from './sections/More';
 
 export default function App() {
@@ -19,9 +19,9 @@ export default function App() {
         <Marquee />
         <Stats />
         <Achievements onView={(title, src) => setProof({ title, src })} />
+        <Current />
         <Projects onView={(title, src) => setProof({ title, src, kicker: 'Figure', note: '' })} />
         <Papers />
-        <Focus />
         <Education />
         <Experience onView={(title, src, note, url) => setProof({ title, src, kicker: url ? 'Public post' : 'Photo', note, url })} />
         <Skills />

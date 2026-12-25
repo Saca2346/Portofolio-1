@@ -124,7 +124,7 @@ export function Contact() {
     <SectionShell tone="tone-terra" art={<PlugArt />} id="contact" index="10" total="10" title={<>Let&rsquo;s <em>talk</em></>}>
       <Reveal>
         <p className="font-display text-[clamp(2rem,4vw,3.1rem)] leading-[1.08] max-w-[22ch]">
-          Looking for an E&amp;I maintenance internship, <em className="text-signal-deep">February to May 2027</em>.
+          Looking for an engineering internship <em className="text-signal-deep">from February 2027</em>.
         </p>
         <a
           href={`mailto:${EMAIL}`}

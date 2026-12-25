@@ -1,10 +1,10 @@
 import React from 'react';
-import { ACHIEVEMENTS, PROJECTS, PUBLICATIONS } from '../data/portfolio';
+import { ACHIEVEMENTS, CURRENT, PROJECTS, PUBLICATIONS } from '../data/portfolio';
 import type { Project } from '../data/portfolio';
 import {
-  Activity, BellRing, BrainCircuit, Camera, Cpu, Crosshair, Droplets, Fan, Flame, LayoutDashboard, ListChecks, Navigation, Power, Route, Truck, ToggleRight, Waves,
+  Activity, BellRing, BrainCircuit, Camera, ClipboardList, Cpu, Crosshair, Droplets, Fan, Flame, Grab, LayoutDashboard, ListChecks, Navigation, Power, Route, Ruler, ScanSearch, ShieldCheck, Tags, Timer, Truck, ToggleRight, Waves,
 } from 'lucide-react';
-import { CaseArt, MedalArt, PapersArt, RankMedal } from '../components/Art';
+import { ArmArt, CaseArt, MedalArt, PapersArt, RankMedal } from '../components/Art';
 import { Arrow, ArrowUpRight, Mono, Reveal, SectionShell } from '../components/Bits';
 
 // ─── 01 Achievements ────────────────────────────────────────────────────────
@@ -57,7 +57,7 @@ export function Achievements({ onView }: { onView: (title: string, src: string) 
   );
 }
 
-// ─── 02 Projects ────────────────────────────────────────────────────────────
+// ─── 03 Projects ────────────────────────────────────────────────────────────
 // Three case studies, visuals first, then: outcome, role, objective, results, what is still open.
 // Everything else stays a compact card.
 
@@ -93,7 +93,7 @@ const Fact = ({ label, children }: { label: string; children: React.ReactNode })
 /** Each case opens with its own colour plate, the same plates as on the GitHub profile. */
 const PLATES = ['tone-terra', 'tone-maroon', 'tone-saffron', 'tone-terra'];
 
-const ICONS = { Activity, BellRing, BrainCircuit, Camera, Cpu, Crosshair, Droplets, Fan, Flame, LayoutDashboard, ListChecks, Navigation, Power, Route, Truck, ToggleRight, Waves };
+const ICONS = { Activity, BellRing, BrainCircuit, Camera, ClipboardList, Cpu, Crosshair, Droplets, Fan, Flame, Grab, LayoutDashboard, ListChecks, Navigation, Power, Route, Ruler, ScanSearch, ShieldCheck, Tags, Timer, Truck, ToggleRight, Waves };
 
 /** From input to output, in the order the signal travels. */
 const Chain = ({ steps }: { steps: NonNullable<Project['chain']> }) => (
@@ -147,6 +147,7 @@ function CaseStudy({ p, n, onView }: { p: Project; n: number; onView: View }) {
         <div className="space-y-6">
           {p.open && <Fact label="Still open">{p.open}</Fact>}
           <Fact label="Built with">{p.stack.join(', ')}</Fact>
+          {p.url && <Fact label="Source code"><a href={p.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-signal-deep">{p.url.replace('https://', '')}</a></Fact>}
         </div>
       </dl>
     </Reveal>
@@ -157,7 +158,7 @@ export function Projects({ onView }: { onView: View }) {
   const cases = PROJECTS.filter((p) => p.featured);
   const more = PROJECTS.filter((p) => !p.featured);
   return (
-    <SectionShell art={<CaseArt />} id="projects" index="02" total="10" title={<>Selected <em>projects</em></>} intro="Four case studies: what each one does, what I did, and what is not proven yet. Open a figure to enlarge it.">
+    <SectionShell art={<CaseArt />} id="projects" index="03" total="10" title={<>Selected <em>projects</em></>} intro="Four case studies: what each one does, what I did, and what is not proven yet. Open a figure to enlarge it.">
       {cases.map((p, i) => <CaseStudy key={p.name} p={p} n={i + 1} onView={onView} />)}
 
       <div className="mt-16 md:mt-24">
@@ -185,11 +186,34 @@ export function Projects({ onView }: { onView: View }) {
   );
 }
 
-// ─── 03 Papers ──────────────────────────────────────────────────────────────
+// ─── 02 Current research ────────────────────────────────────────────────────
+
+export function Current() {
+  return (
+    <SectionShell tone="tone-saffron" art={<ArmArt />} id="current" index="02" total="10" title={<>Current <em>research</em></>} intro="My two projects at NYCU, Taiwan. I describe my role only; technical details wait for my supervisor's approval.">
+      <div className="space-y-14 md:space-y-20">
+        {CURRENT.map((c) => (
+          <Reveal as="article" key={c.name}>
+            <div className="bg-ink text-paper flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 md:px-7 py-4">
+              <span className="font-display text-[1.9rem] md:text-[2.3rem] leading-none">{c.name}</span>
+              <span className="text-[14px] font-medium">{c.tag}</span>
+            </div>
+            <h3 className="font-display text-[clamp(1.9rem,3.4vw,2.8rem)] leading-[1.02] tracking-[-0.01em] mt-7 max-w-[22ch] text-balance">{c.title}</h3>
+            <p className="mt-4 text-lg leading-relaxed text-ink-2 max-w-[58ch]">{c.description}</p>
+            <Chain steps={c.chain} />
+            <dl className="mt-7"><Fact label="My role">{c.role}</Fact></dl>
+          </Reveal>
+        ))}
+      </div>
+    </SectionShell>
+  );
+}
+
+// ─── 04 Papers ──────────────────────────────────────────────────────────────
 
 export function Papers() {
   return (
-    <SectionShell tone="tone-peach" art={<PapersArt />} id="papers" index="03" total="10" title={<>Papers &amp; <em>publications</em></>}>
+    <SectionShell tone="tone-peach" art={<PapersArt />} id="papers" index="04" total="10" title={<>Papers &amp; <em>publications</em></>}>
       <ol className="border-t border-ink">
         {PUBLICATIONS.map((p, i) => (
           <Reveal as="li" key={p.title} delay={i * 60} className="grid md:grid-cols-[110px_1fr] gap-x-8 gap-y-3 py-7 border-b border-rule">

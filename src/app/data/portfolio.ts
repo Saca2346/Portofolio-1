@@ -77,6 +77,8 @@ export interface Project {
   /** Signal path from input to output, drawn as an icon row. Icon names are listed in Work.tsx. */
   chain?: { icon: string; label: string; part: string }[];
   images?: { src: string; alt: string; caption: string; bg?: string }[];
+  /** Public source code. */
+  url?: string;
 }
 
 export interface TrainingItem {
@@ -296,6 +298,65 @@ export const CERT_FILTERS = [
 
 export const PROJECTS: Project[] = [
   {
+    name: 'Smart ROV',
+    chain: [
+      { icon: 'Camera', label: 'See', part: 'camera and YOLO' },
+      { icon: 'Waves', label: 'Measure', part: 'pH, turbidity, TDS' },
+      { icon: 'Cpu', label: 'Compute', part: 'Raspberry Pi' },
+      { icon: 'Fan', label: 'Steer', part: 'Pixhawk, six thrusters' },
+      { icon: 'LayoutDashboard', label: 'Report', part: 'one dashboard' },
+    ],
+    title: 'Inspects a dam wall for cracks and samples the water in one dive',
+    tag: 'Underwater robotics',
+    status: 'Silver Medal, AIoTIE 2026',
+    featured: true,
+    description: 'A tethered, remotely operated vehicle with a YOLO crack-detection camera and pH, turbidity, temperature and TDS sensors, reporting to one dashboard.',
+    role: 'Team leader of six, first and corresponding author.',
+    objective: 'Replace confined-space entry and separate water sampling in reservoirs with a single, low-cost deployment.',
+    results: [
+      '35 × 35 × 20 cm open frame with six T200-class thrusters, 8.5 kg estimated mass, front gripper and camera.',
+      'Raspberry Pi talks to a Pixhawk over MAVLink; the tether carries video to the surface station.',
+      'Leak detection disconnects the battery to limit short circuits under water.',
+    ],
+    open: 'Presented as a product design. No field-trial data from a reservoir yet.',
+    stack: ['Raspberry Pi', 'Pixhawk', 'ESP32', 'YOLO', 'Random Forest', 'Firebase'],
+    images: [
+      { src: '/projects/rov-cad-warm.jpg', alt: 'CAD model of the Smart ROV with thrusters, camera dome and gripper', caption: 'CAD model', bg: '#e7d1b4' },
+      { src: '/projects/rov-pcb.jpg', alt: 'Render of the Smart ROV control board with an ESP32', caption: 'Control board' },
+      { src: '/projects/rov-architecture.jpg', alt: 'Smart ROV system architecture from sensors to cloud dashboard', caption: 'System architecture' },
+    ],
+  },
+  {
+    name: 'Hydro-Twin',
+    chain: [
+      { icon: 'Activity', label: 'Read', part: 'six simulated sensors' },
+      { icon: 'ListChecks', label: 'Check', part: 'is the data valid?' },
+      { icon: 'Timer', label: 'Wait', part: 'longer than 30 s' },
+      { icon: 'BellRing', label: 'Warn', part: 'alarm with a reason' },
+      { icon: 'LayoutDashboard', label: 'Act', part: 'inspection note' },
+    ],
+    title: 'Tells a hydro plant operator which alarms are real',
+    tag: 'Web application',
+    status: 'Working demo with simulated data',
+    featured: true,
+    description: 'A dashboard for a micro-hydro power plant: plant status, sensor quality, condition prediction, alarms and inspection notes in one place.',
+    role: 'Individual project. I built it with an AI coding agent, from written requirements, a data contract and a test plan.',
+    objective: 'Give one operator a clear picture of the plant, without false alarms from short spikes or a faulty sensor.',
+    results: [
+      'Ten pages, from the live overview to a 2D digital twin, history and reports.',
+      'An alarm needs valid sensor data and a deviation longer than 30 seconds.',
+      '16 automated tests pass, including the alarm rule and the audit log.',
+    ],
+    open: 'No real plant is connected. The model-evaluation page stays empty until experiment data exists.',
+    stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS 4', 'Zustand', 'Recharts', 'Vitest'],
+    url: 'https://github.com/Saca2346/Hydro-Twin',
+    images: [
+      { src: '/projects/hydro-overview.jpg', alt: 'Hydro-Twin overview page with pressure, flow, turbine speed and power cards, all marked as simulated', caption: 'Overview, simulated data' },
+      { src: '/projects/hydro-twin.jpg', alt: '2D digital twin page with reservoir, turbine and generator', caption: '2D digital twin' },
+      { src: '/projects/hydro-alarms.jpg', alt: 'Alarm list with level, reason, duration and status', caption: 'Alarms with reason and duration' },
+    ],
+  },
+  {
     name: 'Spaghetti Guard',
     chain: [
       { icon: 'Camera', label: 'See', part: 'USB camera, 1 frame/s' },
@@ -317,7 +378,8 @@ export const PROJECTS: Project[] = [
       '120 × 90 mm interface board routed in KiCad with zero DRC errors; enclosure parts fit a 220 mm print bed.',
     ],
     open: 'All tests use synthetic images. In simulated video, a five-frame vote still stopped healthy prints about 2.4 times per hour, so the stopping rule has to improve before bench tests.',
-    stack: ['MobileNetV2 INT8', 'ESP32-S3', 'Orange Pi 5 Pro', 'KiCad', 'Parametric CAD', 'INA219'],
+    stack: ['MobileNetV2 INT8', 'ESP32-S3', 'Orange Pi 5 Pro', 'KiCad', 'Parametric CAD'],
+    url: 'https://github.com/Saca2346/spaghetti-guard',
     images: [
       { src: '/projects/spaghetti-enclosure-warm.jpg', alt: 'Exploded view of the Spaghetti Guard enclosure with the interface board and Orange Pi', caption: 'Enclosure, exploded view', bg: '#f8dca9' },
       { src: '/projects/spaghetti-pcb.jpg', alt: 'Top side of the SGIB rev C interface board', caption: 'Interface board, rev C' },
@@ -354,33 +416,22 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    name: 'Smart ROV',
-    chain: [
-      { icon: 'Camera', label: 'See', part: 'camera and YOLO' },
-      { icon: 'Waves', label: 'Measure', part: 'pH, turbidity, TDS' },
-      { icon: 'Cpu', label: 'Compute', part: 'Raspberry Pi' },
-      { icon: 'Fan', label: 'Steer', part: 'Pixhawk, six thrusters' },
-      { icon: 'LayoutDashboard', label: 'Report', part: 'one dashboard' },
-    ],
-    title: 'Inspects a dam wall for cracks and samples the water in one dive',
-    tag: 'Underwater robotics',
-    status: 'Silver Medal, AIoTIE 2026',
-    featured: true,
-    description: 'A tethered, remotely operated vehicle with a YOLO crack-detection camera and pH, turbidity, temperature and TDS sensors, reporting to one dashboard.',
-    role: 'Team leader of six, first and corresponding author.',
-    objective: 'Replace confined-space entry and separate water sampling in reservoirs with a single, low-cost deployment.',
-    results: [
-      '35 × 35 × 20 cm open frame with six T200-class thrusters, 8.5 kg estimated mass, front gripper and camera.',
-      'Raspberry Pi talks to a Pixhawk over MAVLink; the tether carries video to the surface station.',
-      'Leak detection disconnects the battery to limit short circuits under water.',
-    ],
-    open: 'Presented as a product design. No field-trial data from a reservoir yet.',
-    stack: ['Raspberry Pi', 'Pixhawk', 'ESP32', 'YOLO', 'Random Forest', 'Firebase'],
-    images: [
-      { src: '/projects/rov-cad-warm.jpg', alt: 'CAD model of the Smart ROV with thrusters, camera dome and gripper', caption: 'CAD model', bg: '#e7d1b4' },
-      { src: '/projects/rov-pcb.jpg', alt: 'Render of the Smart ROV control board with an ESP32', caption: 'Control board' },
-      { src: '/projects/rov-architecture.jpg', alt: 'Smart ROV system architecture from sensors to cloud dashboard', caption: 'System architecture' },
-    ],
+    name: 'E-Commerce Sales Prediction',
+    title: 'Sorts products by sales potential with 95.6% accuracy',
+    tag: 'Machine learning',
+    status: 'Gold Medal, Best Paper, IC-SAET 2026',
+    description: 'Co-authored study comparing Decision Tree, Random Forest and SVM. The tuned SVM reached 95.6% mean accuracy in 10-fold cross-validation.',
+    stack: ['Python', 'scikit-learn', 'GridSearchCV'],
+    images: [{ src: '/projects/ecommerce-svm.jpg', alt: 'Confusion matrix of the tuned SVM in scenario 3', caption: 'Tuned SVM, scenario 3' }],
+  },
+  {
+    name: 'TUBERIO AI',
+    title: 'Screens for tuberculosis from the sound of a cough',
+    tag: 'Health AI',
+    status: 'Concept and app design · 3rd place, LKTIEN 2026',
+    description: 'Design of an Android screening app: a recording-quality gate, Wav2Vec 2.0 features and a risk score with advice. Team of three. The concept has not been validated clinically.',
+    stack: ['Wav2Vec 2.0', 'Android', 'Cloud API'],
+    images: [{ src: '/projects/tuberio-app.jpg', alt: 'Three TUBERIO AI app screens: dashboard, cough recording and screening history', caption: 'App screens', bg: '#000' }],
   },
   {
     name: 'UGV Sprayer',
@@ -394,7 +445,6 @@ export const PROJECTS: Project[] = [
     title: 'Turns an open-source rover into a sprayer for mustard greens',
     tag: 'Agricultural robotics',
     status: 'Design and grant proposal, no confirmed prototype',
-    featured: true,
     description: 'A four-wheel rover carries a tank, a pump and two rear sprayers, with a pan-tilt camera at the front.',
     role: 'Fusion assembly and mechanism write-up: tank, sprayer mounts and camera on top of the existing rover.',
     objective: 'Spray mustard greens before harvest with a mobile robot.',
@@ -420,24 +470,6 @@ export const PROJECTS: Project[] = [
     images: [{ src: '/projects/sumo-arunika-warm.jpg', alt: 'Front and rear views of the Sumo Arunika chassis', caption: 'Front blade and rear motor clamps', bg: '#f3c9a4' }],
   },
   {
-    name: 'TUBERIO AI',
-    title: 'Screens for tuberculosis from the sound of a cough',
-    tag: 'Health AI',
-    status: 'Concept and app design · 3rd place, LKTIEN 2026',
-    description: 'Design of an Android screening app: a recording-quality gate, Wav2Vec 2.0 features and a risk score with advice. Team of three. The concept has not been validated clinically.',
-    stack: ['Wav2Vec 2.0', 'Android', 'Cloud API'],
-    images: [{ src: '/projects/tuberio-app.jpg', alt: 'Three TUBERIO AI app screens: dashboard, cough recording and screening history', caption: 'App screens', bg: '#000' }],
-  },
-  {
-    name: 'E-Commerce Sales Prediction',
-    title: 'Sorts products by sales potential with 95.6% accuracy',
-    tag: 'Machine learning',
-    status: 'Gold Medal, Best Paper, IC-SAET 2026',
-    description: 'Co-authored study comparing Decision Tree, Random Forest and SVM. The tuned SVM reached 95.6% mean accuracy in 10-fold cross-validation.',
-    stack: ['Python', 'scikit-learn', 'GridSearchCV'],
-    images: [{ src: '/projects/ecommerce-svm.jpg', alt: 'Confusion matrix of the tuned SVM in scenario 3', caption: 'Tuned SVM, scenario 3' }],
-  },
-  {
     name: 'Conveyor Packaging Line',
     title: 'Runs a conveyor packaging sequence in ladder logic',
     tag: 'Industrial automation',
@@ -445,35 +477,49 @@ export const PROJECTS: Project[] = [
     description: 'Ladder logic for an automated conveyor packaging sequence with sensor inputs and actuator outputs.',
     stack: ['Siemens PLC', 'TIA Portal', 'Ladder logic'],
   },
-  {
-    name: 'Hospital Medicine-Picking Robot',
-    title: 'Vision for a hospital medicine-picking robot',
-    tag: 'Computer vision, NYCU',
-    status: 'TEEP research, ongoing',
-    description: 'Vision division of an NSTC × Mackay Hospital robot project during my TEEP at NYCU. Technical details are withheld until my supervisor approves publication.',
-    stack: ['Computer vision', 'Edge AI', 'ROS 2'],
-  },
 ];
 
-// ─── Maintenance focus (E&I) ────────────────────────────────────────────────
+// ─── Current research at NYCU ───────────────────────────────────────────────
+// Roles only. Methods, numbers, images and the industry partner of the AOI project
+// stay out until the supervisor approves publication.
 
-export const FOCUS = {
-  title: 'Focus: Electrical & Instrument Maintenance',
-  intro: 'I am aiming at E&I maintenance roles in industry. The base is in the projects above; the rest I am deepening on a structured study plan.',
-  have: [
-    'Voltage / current / power measurement (INA219) and overload-protection logic',
-    'Sensor acquisition on ESP32 / STM32 with monitoring dashboards',
-    'Vision-based inspection: defect and anomaly detection',
-    'Technical documentation and lab reports',
-  ],
-  learning: [
-    '4–20 mA signals, PLC scaling and low-flow alarms',
-    'Electromagnetic flowmeters and transmitter configuration',
-    'Motors, VFDs and conveyor interlocks',
-    'Electrical safety: LOTO, double block and bleed, SMKP Minerba',
-    'Maintenance indicators: MTBF, MTTR, availability',
-  ],
-};
+export interface CurrentWork {
+  name: string;
+  tag: string;
+  title: string;
+  description: string;
+  role: string;
+  chain: { icon: string; label: string; part: string }[];
+}
+
+export const CURRENT: CurrentWork[] = [
+  {
+    name: 'Cardiac Stent Box Robot',
+    tag: 'NSTC × Mackay Hospital',
+    title: 'Finds the exact stent box a heart procedure needs',
+    description: 'A robot takes one requested box of stents or balloon catheters from a hospital shelf. The boxes look almost the same, so taking the wrong one is the main risk.',
+    role: 'Visual detection: finding the requested box and verifying it before the arm moves.',
+    chain: [
+      { icon: 'ClipboardList', label: 'Request', part: 'product and size' },
+      { icon: 'ScanSearch', label: 'Find', part: 'boxes on the shelf' },
+      { icon: 'ShieldCheck', label: 'Verify', part: 'right box, or no pick' },
+      { icon: 'Grab', label: 'Hand over', part: 'to the grasping team' },
+    ],
+  },
+  {
+    name: 'Automated Optical Inspection',
+    tag: 'Industry project',
+    title: 'Teaches a camera to spot surface defects on finished parts',
+    description: 'A robot moves a camera around each part, and a model looks for cosmetic defects. The model is only as good as the photos and labels it learns from.',
+    role: 'Image capture on the robot, camera calibration, defect labelling and ground-truth measurement. A teammate trains the model.',
+    chain: [
+      { icon: 'Camera', label: 'Capture', part: 'camera on a robot' },
+      { icon: 'Crosshair', label: 'Calibrate', part: 'lens and position' },
+      { icon: 'Tags', label: 'Label', part: 'defects in the photos' },
+      { icon: 'Ruler', label: 'Measure', part: 'the real defect' },
+    ],
+  },
+];
 
 // ─── Skill Groups ───────────────────────────────────────────────────────────
 
@@ -503,8 +549,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
     iconKey: 'settings',
     hoverColor: 'amber',
     skills: [
+      { name: 'Siemens TIA Portal', iconKey: 'settings', description: 'Ladder-logic basics: one conveyor packaging sequence.' },
       { name: 'Arduino IDE', iconKey: 'arduino' },
-      { name: 'MATLAB', iconKey: 'matlab' },
       { name: 'VS Code', iconKey: 'vscode' },
       { name: 'GitHub', iconKey: 'github' },
     ],
@@ -531,7 +577,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       { name: 'React', iconKey: 'react' },
       { name: 'Tailwind CSS', iconKey: 'tailwind' },
       { name: 'HTML/CSS', iconKey: 'code' },
-      { name: 'JavaScript', iconKey: 'javascript' },
+      { name: 'TypeScript', iconKey: 'code' },
       { name: 'Figma', iconKey: 'figma' },
     ],
   },
@@ -652,7 +698,7 @@ export const ACTIVITIES: Activity[] = [
     date: '11 Sep 2026 – 24 Jan 2027',
     type: 'Program',
     status: 'Ongoing',
-    description: 'Vision division of a hospital medicine-picking robot project (NSTC × Mackay Hospital).',
+    description: 'Two projects: a robot that picks cardiac stent boxes (NSTC × Mackay Hospital), and automated optical inspection of product surfaces.',
     iconKey: 'bookOpen',
   },
   {
@@ -712,9 +758,9 @@ export const EXPERIENCE: ExperienceItem[] = [
     org: 'NYCU, Hucenrotia Lab, Hsinchu, Taiwan',
     date: 'Sep 2026 – Jan 2027',
     points: [
-      'Vision work for the NSTC × Mackay Hospital medicine-picking robot under Dr. Hsien-I Lin.',
-      'Trained a Faster R-CNN model for steel surface defect detection (NEU-DET, 6 classes).',
-      'Trained models on a remote RTX A5000 server and optimized them for a 2 GB VRAM laptop.',
+      'Research student under Dr. Hsien-I Lin, on two projects.',
+      'Cardiac stent box robot (NSTC × Mackay Hospital): visual detection that finds and verifies the requested box.',
+      'Automated optical inspection: image capture with a robot-mounted camera, defect labelling and ground-truth measurement.',
     ],
     evidence: [
       { src: '/evidence/nycu-teep.jpg', title: 'At NYCU, Taiwan, during my TEEP internship', credit: 'Personal photo, 2026', wide: true },
