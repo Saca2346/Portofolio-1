@@ -3,23 +3,10 @@ import React, { useEffect, useRef } from 'react';
 /** Certificate preview with no download controls. It removes the usual ways to save
  *  the file; it cannot stop screenshots or someone who inspects the page. */
 export const ProtectedViewer = ({ src, title }: { src: string; title: string }) => {
-  const isPdf = src.toLowerCase().endsWith('.pdf');
   const block = (e: React.SyntheticEvent) => e.preventDefault();
   return (
     <div className="no-save relative w-full bg-paper-2 border-b border-ink" onContextMenu={block}>
-      {isPdf ? (
-        <>
-          <iframe
-            src={`${src}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
-            title={`Certificate: ${title}`}
-            className="w-full"
-            style={{ border: 'none', height: '62vh', minHeight: '360px' }}
-          />
-          <div className="absolute inset-0" onContextMenu={block} />
-        </>
-      ) : (
-        <img src={src} alt={title} draggable={false} onDragStart={block} className="w-full max-h-[62vh] object-contain mx-auto" />
-      )}
+      <img src={src} alt={title} draggable={false} onDragStart={block} className="w-full max-h-[62vh] object-contain mx-auto" />
     </div>
   );
 };

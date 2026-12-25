@@ -41,7 +41,7 @@ export default function App() {
       )}
 
       {cert && (
-        <Lightbox title={cert.title} src={cert.pdfUrl} onClose={() => setCert(null)}>
+        <Lightbox title={cert.title} src={cert.fileUrl} onClose={() => setCert(null)}>
           <p className="mt-1 text-[15px] text-ink-2">Issued by {cert.issuer}</p>
           <dl className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-5 border-t border-ink pt-5">
             <div><dt><Mono className="text-mute">Status</Mono></dt><dd className="mt-1.5 text-sm font-medium">{cert.status}</dd></div>

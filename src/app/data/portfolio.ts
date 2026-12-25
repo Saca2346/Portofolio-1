@@ -29,7 +29,7 @@ export interface Certificate {
   credentialId?: string;
   description?: string;
   imageUrl?: string;
-  pdfUrl?: string;
+  fileUrl?: string;
   iconKey: string;
 }
 
@@ -97,7 +97,7 @@ export const CERTIFICATES: Certificate[] = [
     status: 'Verified',
     credentialId: '98XWVW82JPM3',
     description: 'Foundational programming concepts for aspiring software developers, covering logic, algorithms, and basic application development according to KBJI occupation standards.',
-    pdfUrl: '/certificates/sertifikat_course_237_1661765_010923094335.pdf',
+    fileUrl: '/certificates/dicoding-dasar-pemrograman.jpg',
     iconKey: 'code',
   },
   {
@@ -109,7 +109,7 @@ export const CERTIFICATES: Certificate[] = [
     status: 'Verified',
     credentialId: '81P2OKMJJZOY',
     description: 'Introduction to programming logic and computational thinking for beginners, covering problem-solving techniques used in software development.',
-    pdfUrl: '/certificates/sertifikat_course_302_1661765_210526152514.pdf',
+    fileUrl: '/certificates/dicoding-logika-pemrograman.jpg',
     iconKey: 'terminal',
   },
   {
@@ -121,7 +121,7 @@ export const CERTIFICATES: Certificate[] = [
     status: 'Verified',
     credentialId: '53XE1M9GRZRN',
     description: 'Data visualization fundamentals using Google Sheets with industry best practices for creating effective charts and visual storytelling.',
-    pdfUrl: '/certificates/sertifikat_course_177_1661765_210526152637.pdf',
+    fileUrl: '/certificates/dicoding-visualisasi-data.jpg',
     iconKey: 'chart',
   },
   {
@@ -133,7 +133,7 @@ export const CERTIFICATES: Certificate[] = [
     status: 'Verified',
     credentialId: 'N9ZON0QRDXG5',
     description: 'Comprehensive web programming basics covering HTML and CSS as the foundation for website development.',
-    pdfUrl: '/certificates/sertifikat_course_123_1661765_210526152759.pdf',
+    fileUrl: '/certificates/dicoding-pemrograman-web.jpg',
     iconKey: 'code',
   },
   {
@@ -145,7 +145,7 @@ export const CERTIFICATES: Certificate[] = [
     status: 'Verified',
     credentialId: 'ERZRL7N8WZYV',
     description: 'JavaScript fundamentals for web and back-end development using Node.js, validated by AWS industry standards.',
-    pdfUrl: '/certificates/sertifikat_course_256_1661765_210526153025.pdf',
+    fileUrl: '/certificates/dicoding-javascript.jpg',
     iconKey: 'javascript',
   },
   {
@@ -157,7 +157,7 @@ export const CERTIFICATES: Certificate[] = [
     status: 'Verified',
     credentialId: '2VX30VM3VXYQ',
     description: 'Financial literacy fundamentals covering personal finance management, investing basics, and long-term financial planning strategies.',
-    pdfUrl: '/certificates/sertifikat_course_852_1661765_210526153211.pdf',
+    fileUrl: '/certificates/dicoding-financial-literacy.jpg',
     iconKey: 'chart',
   },
   {
@@ -169,7 +169,7 @@ export const CERTIFICATES: Certificate[] = [
     status: 'Verified',
     credentialId: '6RPN7O05RX2M',
     description: 'Interactive front-end web development with web storage, custom events, and modern web APIs for building functional web applications.',
-    pdfUrl: '/certificates/sertifikat_course_315_1661765_210526154128.pdf',
+    fileUrl: '/certificates/dicoding-front-end-web.jpg',
     iconKey: 'monitor',
   },
   {
@@ -181,7 +181,7 @@ export const CERTIFICATES: Certificate[] = [
     status: 'Verified',
     credentialId: '98XW08YJ4XM3',
     description: 'Python programming fundamentals including data types, control flow, OOP, arrays, matrices, and unit testing using VS Code, Jupyter Notebook, and Google Colaboratory.',
-    pdfUrl: '/certificates/sertifikat_course_86_1661765_210526152323.pdf',
+    fileUrl: '/certificates/dicoding-python.jpg',
     iconKey: 'python',
   },
   {
@@ -193,7 +193,7 @@ export const CERTIFICATES: Certificate[] = [
     status: 'Verified',
     credentialId: 'MEPJOM334Z3V',
     description: 'Machine learning for beginners covering classification, regression, and clustering on tabular data following industry competency standards.',
-    pdfUrl: '/certificates/sertifikat_course_184_1661765_210526152222.pdf',
+    fileUrl: '/certificates/dicoding-machine-learning.jpg',
     iconKey: 'brain',
   },
   {
@@ -205,7 +205,7 @@ export const CERTIFICATES: Certificate[] = [
     status: 'Verified',
     credentialId: '81P2OKMMJZOY',
     description: 'Practical AI for productivity covering AI tools, prompt engineering, ethical AI usage, and strategies for adapting to the AI era. 20 hours of learning.',
-    pdfUrl: '/certificates/sertifikat_course_862_1661765_210526152006.pdf',
+    fileUrl: '/certificates/dicoding-ai-praktis.jpg',
     iconKey: 'brain',
   },
   {
@@ -217,7 +217,7 @@ export const CERTIFICATES: Certificate[] = [
     status: 'Verified',
     credentialId: '2VX30VMMVXYQ',
     description: 'Generative AI usage covering LLMs, prompt engineering patterns, Gemini on Google Workspace, AI ethics, and strategic AI capability maximization. 30 hours of learning.',
-    pdfUrl: '/certificates/sertifikat_course_867_1661765_210526151837.pdf',
+    fileUrl: '/certificates/dicoding-generative-ai.jpg',
     iconKey: 'brain',
   },
 
@@ -231,7 +231,7 @@ export const CERTIFICATES: Certificate[] = [
     status: 'Verified',
     credentialId: '19511087840-1029/FGA/BLSDM.Komdigi/2025',
     description: 'Intermediate cybersecurity training (108 hours) under the Fresh Graduate Academy program organized by Pusat Pengembangan Talenta Digital, BLSDM Komdigi.',
-    pdfUrl: '/certificates/Sertifikat Pelatihan.pdf',
+    fileUrl: '/certificates/komdigi-cybersecurity.jpg',
     iconKey: 'shield',
   },
 
@@ -243,23 +243,24 @@ export const CERTIFICATES: Certificate[] = [
     date: '31 Agustus 2024',
     category: 'Language',
     status: 'Verified',
-    credentialId: '240935705793',
+    credentialId: '31.8.1/UN32.33/KM/2024',
     description: 'English Competency Test with Pre-Advanced level result (score 494). Covers listening, reading, writing, and speaking components.',
-    pdfUrl: '/certificates/UKBing2409357057931_copy.pdf',
+    fileUrl: '/certificates/ukbing-um.jpg',
     iconKey: 'languages',
   },
 
-  // ── LKP SEIZA Certificate ────────────────────────────────────────────────
+  // ── BNSP competency certificate ──────────────────────────────────────────
   {
     id: 14,
-    title: 'LKP SEIZA English Language Program',
-    issuer: 'LKP SEIZA',
-    date: '2019–2021',
-    category: 'Language',
+    title: 'AI-Based Digital Marketing, Certificate of Competence',
+    issuer: 'BNSP, LSP Digital Marketing Indonesia',
+    date: '15 April 2026',
+    category: 'AI',
     status: 'Verified',
-    description: 'English language learning certificate from LKP SEIZA covering reading, writing, and spoken English communication skills.',
-    pdfUrl: '/certificates/SACA SETYA WARDANA.pdf',
-    iconKey: 'languages',
+    credentialId: '73100 2431 3 0019103 2026',
+    description: 'National competency certificate in advertising, covering AI business goals, audience and consumer data, and campaign strategy. Valid for three years.',
+    fileUrl: '/certificates/bnsp-ai-digital-marketing.jpg',
+    iconKey: 'chart',
   },
 
   // ── Industry training ────────────────────────────────────────────────────
@@ -272,7 +273,7 @@ export const CERTIFICATES: Certificate[] = [
     status: 'Verified',
     credentialId: 'LGEEC2026050068',
     description: 'Two-day industry training on LATS, the LG software for selecting and sizing commercial air-conditioning systems, held at Universitas Negeri Malang.',
-    pdfUrl: '/certificates/lg-hvac-educare-2026.jpg',
+    fileUrl: '/certificates/lg-hvac-educare-2026.jpg',
     iconKey: 'settings',
   },
 ];
