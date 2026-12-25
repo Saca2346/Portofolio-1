@@ -9,6 +9,7 @@ import {
   SiFigma,
   SiRaspberrypi,
   SiCplusplus,
+  SiRust,
 } from 'react-icons/si';
 import {
   Cpu, Code2, Terminal, PenTool, Wrench, Shield, Monitor, Printer,
@@ -105,6 +106,8 @@ const ICON_MAP: Record<string, IconComponent> = {
   figma: ({ className }) => <SiFigma className={className} />,
   raspberrypi: ({ className }) => <SiRaspberrypi className={className} />,
   cplusplus: ({ className }) => <SiCplusplus className={className} />,
+
+  rust: ({ className }) => <SiRust className={className} />,
 
   // Custom icons
   matlab: MatlabIcon,

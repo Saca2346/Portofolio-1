@@ -494,6 +494,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       },
       { name: 'JavaScript', iconKey: 'javascript' },
       { name: 'C/C++', iconKey: 'cplusplus' },
+      { name: 'Rust', iconKey: 'rust', description: 'Learned in my first semester: language basics.' },
     ],
   },
   {
