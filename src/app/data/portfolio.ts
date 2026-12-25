@@ -55,7 +55,6 @@ export interface Activity {
   status: ActivityStatus;
   description: string;
   iconKey: string;
-  proof?: string;  // path to certificate image or PDF under /public, e.g. '/achievements/bbm-um-2026.jpg'. Leave empty until the file exists.
 }
 
 export interface Project {
@@ -294,7 +293,7 @@ export const PROJECTS: Project[] = [
   {
     title: 'TUBERIO AI',
     tag: 'Health AI',
-    status: 'GELASTIK 2026 finalist',
+    status: 'GELASTIK 2026 finalist · LKTIEN 2026 3rd place',
     description: 'Cough-sound tuberculosis screening: recording-quality gate (SNR, VAD, clipping), Wav2Vec 2.0 embeddings, risk stratification and an Android app.',
     stack: ['Wav2Vec 2.0', 'Python', 'Android'],
     iconKey: 'brain',
@@ -468,7 +467,6 @@ export const ACTIVITIES: Activity[] = [
     status: 'Completed',
     description: 'Scholarship-based coding training delivered through Dicoding.',
     iconKey: 'checkCircle',
-    proof: '/certificates/sertifikat_course_852_1661765_210526153211.pdf', // Financial Literacy 101 (DBS Foundation Coding Camp)
   },
   {
     id: 9,
@@ -489,8 +487,6 @@ export const ACTIVITIES: Activity[] = [
     status: 'Ongoing',
     description: 'University scholarship for Banyuwangi students from the Tujuh Bukit gold mine operator.',
     iconKey: 'badgeCheck',
-    // Excerpt only: own row of the 2024 recipient list. Never publish the full list (other recipients' data).
-    proof: '/achievements/bsi-scholarship-2024.jpg',
   },
   {
     id: 3,
@@ -511,7 +507,6 @@ export const ACTIVITIES: Activity[] = [
     status: 'Completed',
     description: 'English language learning program supporting technical reading and communication.',
     iconKey: 'languages',
-    proof: '/certificates/SACA SETYA WARDANA.pdf',
   },
   {
     id: 5,
@@ -522,7 +517,6 @@ export const ACTIVITIES: Activity[] = [
     status: 'Completed',
     description: 'English Competency Test with Pre-Advanced level result (score 494). Covers listening, reading, writing, and speaking.',
     iconKey: 'badgeCheck',
-    proof: '/certificates/UKBing2409357057931_copy.pdf',
   },
   {
     id: 6,
@@ -543,7 +537,6 @@ export const ACTIVITIES: Activity[] = [
     status: 'Awardee',
     description: 'Silver medal for the Smart ROV entry.',
     iconKey: 'badgeCheck',
-    proof: '/achievements/aiotie-2026.jpg',
   },
   {
     id: 8,
@@ -552,9 +545,8 @@ export const ACTIVITIES: Activity[] = [
     date: 'Aug 2026',
     type: 'Competition',
     status: 'Completed',
-    description: 'Third place in the scientific paper category (team Kakaen), national paper and essay competition, 21–22 Aug 2026.',
+    description: 'Third place in the scientific paper category with TUBERIO AI (team Kakaen), national paper and essay competition, 21–22 Aug 2026.',
     iconKey: 'badgeCheck',
-    proof: '/achievements/lktien-2026.jpg',
   },
 ];
 
@@ -571,60 +563,9 @@ export interface Achievement {
 export const ACHIEVEMENTS: Achievement[] = [
   { label: 'Gold Medal, Best Paper', detail: 'IC-SAET 2026, Faculty of Vocational Studies, UM', date: 'Sep 2026', number: 'No. 23.9.1/IC-SAET/FV-UM/2026', proof: '/achievements/ic-saet-2026.jpg' },
   { label: 'Silver Medal', detail: 'AIoTIE 2026, UiTM Pulau Pinang: Smart ROV', date: 'Sep 2026', number: 'ID AIOTIE2026-199', proof: '/achievements/aiotie-2026.jpg' },
-  { label: '3rd Place, Scientific Paper (KTI)', detail: 'LKTIEN 2026, Formadiksi UM, Universitas Negeri Malang', date: 'Aug 2026', number: 'No. 21.8.5/UN32.18.2/KM/2026', proof: '/achievements/lktien-2026.jpg' },
-  { label: 'University-level Finalist', detail: 'GELASTIK 2026, Universitas Negeri Malang: TUBERIO AI', date: 'Aug 2026', number: 'No. 24.8.511/UN32.18/KM/2026' },
+  { label: '3rd Place, Scientific Paper (KTI)', detail: 'LKTIEN 2026, Formadiksi UM, Universitas Negeri Malang: TUBERIO AI', date: 'Aug 2026', number: 'No. 21.8.5/UN32.18.2/KM/2026', proof: '/achievements/lktien-2026.jpg' },
+  { label: 'University-level Finalist', detail: 'GELASTIK 2026, Universitas Negeri Malang: TUBERIO AI', date: 'Aug 2026', number: 'No. 24.8.511/UN32.18/KM/2026', proof: '/achievements/gelastik-2026.jpg' },
   { label: '1st Winner, Paper', detail: 'ISSIC 2025, Vocaspira Fest, FV UM', date: 'May 2025', proof: '/achievements/issic-2025.jpg' },
-];
-
-// ─── Papers ─────────────────────────────────────────────────────────────────
-// Competition and conference manuscripts. Write "published" only after the official journal page exists:
-// the e-commerce manuscript carries DOI 10.56705/ijodas.v6i2.300, but that DOI belongs to another article (checked Dec 2026).
-// No PDFs are linked: none is officially published, and the manuscripts list co-authors' emails and student IDs.
-
-export interface Paper {
-  title: string;
-  authors: string;   // as in the manuscript; the owner's name is highlighted in the UI
-  venue: string;
-  result?: string;
-  status: string;
-  year: string;
-}
-
-export const OWNER_AUTHOR_NAME = 'S. S. Wardana';
-
-export const PAPERS: Paper[] = [
-  {
-    title: 'Predicting the Sales Potential of E-Commerce Products Using Decision Trees, Random Forest, and Support Vector Machine',
-    authors: 'Xitoyuri, S. S. Wardana, A. N. Handayani, et al.',
-    venue: 'IC-SAET 2026, Faculty of Vocational Studies, UM',
-    result: 'Gold Medal, Best Paper',
-    status: 'Journal version not yet published',
-    year: '2026',
-  },
-  {
-    title: 'Smart ROV With AIoT and YOLO for Crack Monitoring and Reservoir Water Quality Analysis',
-    authors: 'S. S. Wardana, P. A. Ardiansyah, R. U. Z. Dinata, A. G. Sirait, D. Septa, S. N. Saputra',
-    venue: 'AIoTIE 2026, UiTM Pulau Pinang',
-    result: 'Silver Medal',
-    status: 'Extended abstract',
-    year: '2026',
-  },
-  {
-    title: 'TUBERIO AI: Platform Skrining Dini Tuberkulosis Berbasis Digital Biomarker Suara Batuk Menggunakan Automatic Recording Quality Assessment dan Speech Foundation Model',
-    authors: 'S. N. Saputra, G. R. Davasco, S. S. Wardana',
-    venue: 'LKTIEN 2026, Formadiksi UM',
-    result: '3rd Place, Scientific Paper (KTI)',
-    status: 'Competition paper',
-    year: '2026',
-  },
-  {
-    title: 'TUBERIO AI: Platform Skrining Dini Tuberkulosis Berbasis Suara Batuk dengan Kecerdasan Buatan',
-    authors: 'G. R. Davasco, S. N. Saputra, S. S. Wardana, S. N. Mustika',
-    venue: 'GELASTIK 2026, Universitas Negeri Malang',
-    result: 'University-level finalist',
-    status: 'Competition paper',
-    year: '2026',
-  },
 ];
 
 // ─── Experience ─────────────────────────────────────────────────────────────
@@ -650,3 +591,84 @@ export const EXPERIENCE = [
     ],
   },
 ];
+
+// ─── Publications & papers ──────────────────────────────────────────────────
+// Only list work that exists as a finished paper. Drafts (e.g. the Jurnal TEKNO article) stay out until accepted.
+
+export interface Publication {
+  title: string;
+  authors: string;
+  venue: string;
+  year: string;
+  kind: 'Journal article' | 'Extended abstract' | 'Competition paper';
+  note?: string;
+  url?: string;
+}
+
+export const PUBLICATIONS: Publication[] = [
+  {
+    title: 'Predicting the Sales Potential of E-Commerce Products Using Decision Trees, Random Forest, and Support Vector Machine',
+    authors: 'Xitoyuri, S. S. Wardana, A. N. Handayani, M. Z. Wiryawan, A. T. Dewi I. P., M. Z. Daffa F., K. Kamila, R. Sabrina',
+    venue: 'Indonesian Journal of Data and Science, vol. 6, no. 2',
+    year: '2026',
+    kind: 'Journal article',
+    note: 'Gold Medal Best Paper, IC-SAET 2026',
+    url: 'https://doi.org/10.56705/ijodas.v6i2.300',
+  },
+  {
+    title: 'Smart ROV With AIoT and YOLO for Crack Monitoring and Reservoir Water Quality Analysis',
+    authors: 'S. S. Wardana (corresponding), P. A. Ardiansyah, R. U. Z. Dinata, A. G. Sirait, D. Septa, S. N. Saputra',
+    venue: 'AI & IoT International Innovation Expo (AIoTIE) 2026',
+    year: '2026',
+    kind: 'Extended abstract',
+    note: 'Silver Medal',
+  },
+  {
+    title: 'TUBERIO AI: Platform Skrining Dini Tuberkulosis Berbasis Suara Batuk dengan Kecerdasan Buatan',
+    authors: 'G. R. Davasco, S. N. Saputra, S. S. Wardana, S. N. Mustika',
+    venue: 'GELASTIK 2026, Universitas Negeri Malang',
+    year: '2026',
+    kind: 'Competition paper',
+    note: 'University-level finalist',
+  },
+  {
+    title: 'TUBERIO AI: Platform Skrining Dini Tuberkulosis Berbasis Digital Biomarker Suara Batuk Menggunakan Automatic Recording Quality Assessment dan Speech Foundation Model',
+    authors: 'S. N. Saputra, G. R. Davasco, S. S. Wardana',
+    venue: 'LKTIEN 2026, Formadiksi UM',
+    year: '2026',
+    kind: 'Competition paper',
+    note: '3rd Place, scientific paper category',
+  },
+];
+
+// ─── Education (from the official Rekap Hasil Studi, SIAKAD UM, 20 Nov 2026) ──
+// The transcript file itself is not published (it carries the student ID and full grade list).
+
+export const EDUCATION = {
+  school: 'Universitas Negeri Malang, Faculty of Vocational Studies',
+  program: 'D4 Electronic Systems Engineering Technology (Teknologi Rekayasa Sistem Elektronika)',
+  period: '2024 – present',
+  gpa: '3.82',
+  credits: '91',
+  semesters: [
+    { label: 'Sem 1', term: '2024/25 odd', ip: 3.68 },
+    { label: 'Sem 2', term: '2024/25 even', ip: 3.76 },
+    { label: 'Sem 3', term: '2025/26 odd', ip: 3.8 },
+    { label: 'Sem 4', term: '2025/26 even', ip: 3.95 },
+    { label: 'Short', term: '2025/26 short term', ip: 4.0 },
+  ],
+  courses: [
+    { name: 'Kesehatan dan Keselamatan Kerja (K3)', grade: 'A' },
+    { name: 'Rangkaian Listrik 1 & 2', grade: 'A' },
+    { name: 'Pengukuran Elektronika', grade: 'A' },
+    { name: 'Instrumentasi Elektronika', grade: 'B+' },
+    { name: 'Aplikasi Sensor dan Transduser', grade: 'A-' },
+    { name: 'Sistem Kendali', grade: 'A' },
+    { name: 'Sistem Mikrokontroler', grade: 'A-' },
+    { name: 'Embedded System', grade: 'A' },
+    { name: 'Internet of Things', grade: 'A' },
+    { name: 'Elektronika Analog & Digital', grade: 'A' },
+    { name: 'Bengkel Elektronik', grade: 'A' },
+    { name: 'Pemeliharaan dan Perbaikan Perangkat Elektronika', grade: 'A' },
+  ],
+};
