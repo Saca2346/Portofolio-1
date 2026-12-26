@@ -2,7 +2,7 @@ import React from 'react';
 import { ACHIEVEMENTS, CURRENT, PROJECTS, PUBLICATIONS } from '../data/portfolio';
 import type { Project } from '../data/portfolio';
 import {
-  Activity, BellRing, BrainCircuit, Camera, ClipboardList, Cpu, Crosshair, Droplets, Fan, Flame, Grab, LayoutDashboard, ListChecks, Navigation, Power, Route, Ruler, ScanSearch, ShieldCheck, Tags, Timer, Truck, ToggleRight, Waves,
+  Activity, BellRing, BrainCircuit, Camera, ClipboardList, Cpu, Crosshair, Droplets, Fan, Flame, Grab, LayoutDashboard, ListChecks, Navigation, Power, Route, Ruler, ScanSearch, Send, ShieldCheck, Tags, Timer, Truck, ToggleRight, Waves, Wind,
 } from 'lucide-react';
 import { ArmArt, CaseArt, MedalArt, PapersArt, RankMedal } from '../components/Art';
 import { Arrow, ArrowUpRight, Mono, Reveal, SectionShell } from '../components/Bits';
@@ -93,7 +93,7 @@ const Fact = ({ label, children }: { label: string; children: React.ReactNode })
 /** Each case opens with its own colour plate, the same plates as on the GitHub profile. */
 const PLATES = ['tone-terra', 'tone-maroon', 'tone-saffron', 'tone-terra'];
 
-const ICONS = { Activity, BellRing, BrainCircuit, Camera, ClipboardList, Cpu, Crosshair, Droplets, Fan, Flame, Grab, LayoutDashboard, ListChecks, Navigation, Power, Route, Ruler, ScanSearch, ShieldCheck, Tags, Timer, Truck, ToggleRight, Waves };
+const ICONS = { Activity, BellRing, BrainCircuit, Camera, ClipboardList, Cpu, Crosshair, Droplets, Fan, Flame, Grab, LayoutDashboard, ListChecks, Navigation, Power, Route, Ruler, ScanSearch, Send, ShieldCheck, Tags, Timer, Truck, ToggleRight, Waves, Wind };
 
 /** From input to output, in the order the signal travels. */
 const Chain = ({ steps }: { steps: NonNullable<Project['chain']> }) => (
