@@ -278,6 +278,20 @@ export const CERTIFICATES: Certificate[] = [
     fileUrl: '/certificates/lg-hvac-educare-2026.jpg',
     iconKey: 'settings',
   },
+
+  // ── Data visualization ────────────────────────────────────────────────────
+  {
+    id: 16,
+    title: 'Data Visualization using Microsoft Power BI',
+    issuer: 'iBLU Academy',
+    date: '17 April 2026',
+    category: 'Data',
+    status: 'Verified',
+    credentialId: '29GN-Ubip',
+    description: 'Professional competency training and assessment in data visualization with Microsoft Power BI.',
+    fileUrl: '/certificates/iblu-power-bi.jpg',
+    iconKey: 'code',
+  },
 ];
 
 // ─── Certificate Filters ────────────────────────────────────────────────────
@@ -289,6 +303,7 @@ export const CERT_FILTERS = [
   'AI',
   'Cybersecurity',
   'HVAC',
+  'Data',
   'Language',
   'Finance',
 ] as const;
@@ -340,7 +355,7 @@ export const PROJECTS: Project[] = [
     status: 'Prototype built and tested, May 2026',
     featured: true,
     description: 'An ESP32 watches for LPG leaks and flames. When one appears, the buzzer sounds, the screen names the danger and a Telegram message goes out.',
-    role: 'Course project in a team of three.',
+    role: 'Team of three. I made the 3D-printed case, circuit, PCB and ESP32 program, ran the tests and worked on the report.',
     objective: 'Warn people early, also when nobody is in the kitchen.',
     results: [
       'Gas was detected in 10 of 10 tests and flame in 9 of 10.',
@@ -480,11 +495,11 @@ export const PROJECTS: Project[] = [
   },
   {
     name: 'Conveyor Packaging Line',
-    title: 'Runs a conveyor packaging sequence in ladder logic',
+    title: 'Counts products into each box on a three-conveyor line',
     tag: 'Industrial automation',
-    status: 'Siemens TIA Portal',
-    description: 'Ladder logic for an automated conveyor packaging sequence with sensor inputs and actuator outputs.',
-    stack: ['Siemens PLC', 'TIA Portal', 'Ladder logic'],
+    status: 'Course project, 2026',
+    description: 'Ladder logic with a start/stop latch, sensor inputs, product counters and motor outputs.',
+    stack: ['OMRON PLC', 'CX-Programmer', 'Ladder logic'],
   },
 ];
 
@@ -558,7 +573,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     iconKey: 'settings',
     hoverColor: 'amber',
     skills: [
-      { name: 'Siemens TIA Portal', iconKey: 'settings', description: 'Ladder-logic basics: one conveyor packaging sequence.' },
+      { name: 'OMRON CX-Programmer', iconKey: 'settings', description: 'Ladder-logic basics: one conveyor packing line.' },
       { name: 'Arduino IDE', iconKey: 'arduino' },
       { name: 'VS Code', iconKey: 'vscode' },
       { name: 'GitHub', iconKey: 'github' },
